@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap");
+
+:root {
+  --bg-color: #393559;
+  --secondary-color: #ffbc99;
+  --accent-color: #6495ed;
+  --Manrope: "Manrope", sans-serif;
+  --Fraunces: "Fraunces", sans-serif;
+  --Grotesk: "Space Grotesk", sans-serif;
+  --card-bg: linear-gradient(142deg, var(--secondary-color) 0%, #f2d5cf 100%);
+  --card-hover: linear-gradient(142deg, #e98c93 0%, var(--secondary-color) 74%, #f2d5cf 100%);
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-family: var(--Manrope);
+}
+
+h2 {
+  font-size: 30px;
+  font-family: var(--Manrope);
+  font-weight: bold;
+  color: #393559;
+}
+
+h3 {
+  font-family: var(--Manrope);
+}
+
+h4 {
+  font-family: var(--Manrope);
+}
+
+p {
+  font-family: var(--Manrope);
+  font-size: 18px;
+  color: #393559;
+}
+
+.hobbies-tag {
+  width: fit-content;
+  border-radius: 100px;
+  background-image: linear-gradient(142deg, #2dc3ff, #b277ff);
+  padding: 6px 12px;
+  border: 2px solid #393559;
+}
+
+.tag-font {
+  font-family: var(--Grotesk);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.display-image {
+  width: 280px;
+  height: 232px;
+  border-radius: 15px;
+}
+
+#keyboard {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+}
+
+.card {
+  width: fit-content;
+  background-image: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  padding: 20px;
+  border-radius: 28px;
+  gap: 16px;
+  box-shadow: 0px 0px 15px 0 var(--secondary-color);
+  border: 3px solid #393559;
+
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-image 0.3s ease-out;
+}
+
+.card:hover {
+  background-image: var(--card-hover);
+  box-shadow: 8px 8px 0 0 var(--accent-color);
+}
+
+body {
+  background-color: var(--bg-color);
+}
