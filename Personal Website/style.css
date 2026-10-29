@@ -89,8 +89,8 @@ p {
   color: white;
   text-decoration: none;
   font-size: 22px;
-  padding: 0 10px;
-  border-radius: 15px;
+  padding: 3px 10px;
+  border-radius: 10px;
 }
 
 .navigator a.active {
@@ -175,7 +175,7 @@ p {
   border-radius: 999px;
   background-color: var(--secondary-color);
   color: white;
-  font-family: var(--Grotesk);
+  font-family: var(--Fraunces);
   font-size: 20px;
   text-decoration: none;
   transition: background-color 0.3s;
@@ -329,6 +329,65 @@ p {
 .card-description p {
   font-size: 18px;
   color: var(--bg-color);
+}
+
+/* ---------- Projects / Hobbies pages ---------- */
+
+.gallery-page {
+  padding: 0 40px;
+}
+
+.page-heading {
+  font-family: var(--Manrope);
+  font-size: 64px;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+.page-showcase {
+  padding: 0;
+  gap: 50px 40px;
+}
+
+.page-showcase .card {
+  min-width: 0;
+}
+
+.page-showcase .arrow img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .page-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  .page-showcase .card--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 650px) {
+  .gallery-page {
+    padding: 0 20px;
+  }
+
+  .page-heading {
+    font-size: 48px;
+  }
+
+  .page-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-showcase .card--wide {
+    grid-column: span 1;
+  }
 }
 
 /* ---------- Footer ---------- */
