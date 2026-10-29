@@ -98,12 +98,34 @@ p {
 }
 
 /* ---------- Hero ---------- */
+
 .hero {
   position: relative;
   overflow: hidden;
   padding: 120px 100px;
   display: flex;
   justify-content: center;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 110px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--bg-color), transparent);
+}
+
+.hero::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg-color), transparent);
 }
 
 .hero-text {
