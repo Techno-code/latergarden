@@ -50,56 +50,80 @@
         >
       </nav>
     </header>
-    <main>
-      <h1 style="margin-bottom: 10px;" class="page-heading">contact me<span class="highlight">.</span></h1>
-      <p style="font-size: 22px;">Have a question or want to work together? Feel free to reach out! :)</p>
-      
-<!-- The form groups all inputs together -->
-<form
-  id="contact-form"
-  action="https://formspree.io/f/meaazjer"
-  method="POST"
->
+    <main class="gallery-page">
+      <h1
+        style="margin-bottom: 10px"
+        class="page-heading"
+      >
+        contact me<span class="highlight">.</span>
+      </h1>
+      <p style="font-size: 22px">Have a question or want to work together? Feel free to reach out! :)</p>
 
-  <!-- Text input for the visitor's name -->
-  <label for="name">Name</label>
-  <input
-    type="text"
-    id="name"
-    name="name"
-    placeholder="Your name"
-    required
-  />
+      <!-- The form groups all inputs together -->
 
-  <!-- Email input -->
-  <label for="email">Email</label>
-  <input
-    type="email"
-    id="email"
-    name="email"
-    placeholder="Your email"
-    required
-  />
+      <form
+        id="contact-form"
+        action="https://formspree.io/f/meaazjer"
+        method="POST"
+      >
+        <div class="name-email">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <br />
+            <input
+              class="form-input"
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your name"
+              required
+            />
+          </div>
 
-  <!-- Multiline input for messages -->
-  <label for="message">Message</label>
-  <textarea
-    id="message"
-    name="message"
-    placeholder="Your message"
-    required
-  ></textarea>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Your email"
+              required
+            />
+          </div>
+        </div>
 
-  <!-- Submit the form -->
-  <button type="submit">Send Message</button>
+        <br />
 
-  <!-- Display the submission status -->
-  <p id="form-status" role="status"></p>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            class="form-input"
+            id="message"
+            name="message"
+            placeholder="Your message"
+            required
+          ></textarea>
+        </div>
 
-</form>
-
-    </div>
+        <br />
+        <div class="contact-button">
+          <button type="submit">Send Message</button>
+        </div>
+        <p
+          id="form-status"
+          role="status"
+        ></p>
+      </form>
     </main>
+
+    <footer class="footer">
+      <img
+        src="images/Signature.svg"
+        alt="Swan signature logo"
+      />
+      <p class="created-by">Created By Songyang</p>
+    </footer>
 
     <script src="script.js"></script>
   </body>

@@ -359,6 +359,47 @@ p {
   display: block;
 }
 
+/* ---------- Contact Page --------- */
+form {
+  margin-top: 30px;
+  background-color: var(--secondary-color);
+  width: fit-content;
+  padding: 30px 40px;
+  height: fit-content;
+  display: flex;
+  flex-direction: grid;
+  gap: 10px;
+  border: 2px solid var(--bg-color);
+  border-radius: 28px;
+  background-image: var(--card-bg);
+  box-shadow: 0 0 15px 0 var(--secondary-color);
+  overflow: hidden;
+  position: relative;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#name-email {
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+}
+
+label {
+  font-family: var(--Manrope);
+  font-weight: 800;
+  color: var(--bg-color);
+}
+
+.form-input {
+  width: 100%;
+  border: solid;
+  border-color: var(--bg-color);
+  border-radius: 10px;
+  padding: 10px 15px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1000px) {
