@@ -1,38 +1,26 @@
-const form = document.getElementById('contact-form');
-const status = document.getElementById('form-status');
+const typingNormal = document.getElementById('typing-normal');
+const typingHighlight = document.getElementById('typing-highlight');
 
-if (form) {
-  form.addEventListener('submit', async function (event) {
-    event.preventDefault(); // Prevent Formspree redirect
+if (typingNormal && typingHighlight) {
+  const normalText = 'hi! i’m ';
+  const highlightText = 'Songyang';
 
-    const button = form.querySelector('button[type="submit"]');
-    const formData = new FormData(form);
+  const fullText = normalText + highlightText;
 
-    button.disabled = true;
-    button.textContent = 'Sending...';
-    status.textContent = 'Sending your message...';
+  let index = 0;
 
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          Accept: 'application/json',
-        },
-      });
-
-      if (response.ok) {
-        status.textContent = 'Message sent successfully! Thank you :)';
-        form.reset();
+  function typeText() {
+    if (index < fullText.length) {
+      if (index < normalText.length) {
+        typingNormal.textContent += fullText[index];
       } else {
-        status.textContent = 'Something went wrong. Please try again.';
+        typingHighlight.textContent += fullText[index];
       }
-    } catch (error) {
-      status.textContent = 'Unable to send your message. Please try again.';
-      console.error('Form submission error:', error);
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Send Message';
+
+      index++;
+      setTimeout(typeText, 110);
     }
-  });
+  }
+
+  setTimeout(typeText, 1900);
 }

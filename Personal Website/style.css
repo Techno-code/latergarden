@@ -146,6 +146,44 @@ p {
   font-family: var(--Redacted);
   font-size: 64px;
   color: var(--scribble-color);
+
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  max-width: 100%;
+
+  animation: scribbleWrite 3s steps(18) forwards;
+}
+
+@keyframes scribbleWrite {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 18ch;
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  color: var(--secondary-color);
+  font-weight: 300;
+  animation:
+    blink 0.7s step-end 14,
+    hideCursor 0s 10s forwards;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes hideCursor {
+  to {
+    visibility: hidden;
+  }
 }
 
 .hero h1 {
@@ -269,8 +307,8 @@ p {
 }
 
 .card:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 8px 8px 0 0 var(--accent-color);
+  transform: translate(-4px, -4px) rotate(-1deg);
+  box-shadow: 8px 8px 0 var(--accent-color);
 }
 
 .card:hover::before {
