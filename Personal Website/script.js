@@ -1,6 +1,26 @@
 const typingNormal = document.getElementById('typing-normal');
 const typingHighlight = document.getElementById('typing-highlight');
 
+const subtitle = document.getElementById('typing-subtitle');
+const cursor = document.getElementById('subtitle-cursor');
+
+if (subtitle) {
+  let text = 'building fun projects and always learning.';
+
+  let index = 0;
+
+  function typeTextNormal() {
+    if (index >= text.length) {
+      cursor.hidden = true;
+      return;
+    }
+    cursor.hidden = false;
+    subtitle.textContent += text[index];
+    index++;
+    setTimeout(typeTextNormal, 75);
+  }
+}
+
 if (typingNormal && typingHighlight) {
   const normalText = 'hi! i’m ';
   const highlightText = 'Songyang';
@@ -9,7 +29,7 @@ if (typingNormal && typingHighlight) {
 
   let index = 0;
 
-  function typeText() {
+  function typeTextHighlighted() {
     if (index < fullText.length) {
       if (index < normalText.length) {
         typingNormal.textContent += fullText[index];
@@ -18,9 +38,12 @@ if (typingNormal && typingHighlight) {
       }
 
       index++;
-      setTimeout(typeText, 110);
+      setTimeout(typeTextHighlighted, 110);
+      if (index === fullText.length) {
+        typeTextNormal();
+      }
     }
   }
 
-  setTimeout(typeText, 1900);
+  setTimeout(typeTextHighlighted, 0);
 }
