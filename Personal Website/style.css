@@ -16,6 +16,7 @@
   --card-hover: linear-gradient(142deg, #e98c93 0%, var(--secondary-color) 74%, #f2d5cf 100%);
   --tag-hobby: linear-gradient(232deg, #2dc3ff, #b277ff);
   --tag-project: linear-gradient(112deg, #00ff37, #00ff90);
+  --transparent: linear-gradient(100deg, transparent, transparent);
 }
 
 /* ---------- Reset / base ---------- */
@@ -133,7 +134,7 @@ p {
 }
 
 .hero-text {
-  position: relative; /* sits above the watermark */
+  position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -211,28 +212,40 @@ p {
   opacity: 0.08;
   text-align: center;
   font-family: var(--Fraunces);
-  font-size: 48px;
+  font-size: 53px;
   letter-spacing: 2.4px;
   line-height: 0.9;
   pointer-events: none;
 }
 
 /* ---------- Pill button ---------- */
-.btn-pill {
+.hero-button {
   display: inline-block;
   padding: 15px 35px;
   border-radius: 999px;
-  background-color: var(--secondary-color);
   color: white;
   font-family: var(--Fraunces);
   font-size: 20px;
   text-decoration: none;
-  transition: background-color 0.3s;
+  position: relative;
+  background: transparent;
+  isolation: isolate;
+  border: solid var(--secondary-color);
 }
 
-.btn-pill:hover {
-  background-color: transparent;
-  outline: 1px solid var(--secondary-color);
+.hero-button::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--card-hover);
+  z-index: -1;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.hero-button:hover::before {
+  opacity: 0;
 }
 
 /* ---------- About ---------- */
@@ -298,7 +311,7 @@ p {
 }
 
 /* WIDER VERSION: same card, it just spans 2 grid columns */
-.card--wide {
+.card-wide {
   grid-column: span 2;
 }
 
@@ -529,7 +542,7 @@ p {
     gap: 30px;
   }
 
-  .page-showcase .card--wide {
+  .page-showcase .card-wide {
     grid-column: span 2;
   }
 }
@@ -547,7 +560,7 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .page-showcase .card--wide {
+  .page-showcase .card-wide {
     grid-column: span 1;
   }
 }
