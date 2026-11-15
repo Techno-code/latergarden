@@ -266,7 +266,7 @@ p {
 }
 
 .about-text {
-  flex: 1; /* take up all the leftover width */
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -310,7 +310,7 @@ p {
     box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* WIDER VERSION: same card, it just spans 2 grid columns */
+/* WIDER VERSION */
 .card-wide {
   grid-column: span 2;
 }
@@ -336,7 +336,7 @@ p {
 }
 
 .card > * {
-  position: relative; /* keep content above the ::before layer */
+  position: relative;
   z-index: 1;
 }
 
@@ -372,7 +372,7 @@ p {
 
 .card-image {
   width: 100%;
-  flex: 1; /* fill whatever height is left between top and text */
+  flex: 1;
   min-height: 0;
   object-fit: cover;
   border-radius: 15px;
@@ -438,14 +438,12 @@ p {
   box-shadow: 0 0 15px var(--secondary-color);
 }
 
-/* Name and email side by side */
 .name-email {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
-/* Each label and input */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -478,7 +476,6 @@ p {
   outline-offset: 2px;
 }
 
-/* Larger message field */
 #message {
   min-height: 150px;
   resize: vertical;
