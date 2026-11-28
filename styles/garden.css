@@ -24,6 +24,8 @@ h1 span { color: #829150; }
   overflow-x: auto;
   container-type: inline-size;
   scrollbar-color: #93805b #eadfc6;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
 }
 .garden-track {
   position: relative;
@@ -34,13 +36,16 @@ h1 span { color: #829150; }
   height: clamp(390px, 60svh, 680px);
   background-size: auto 100%;
   background-repeat: repeat-x;
+  background-position: left bottom;
   image-rendering: pixelated;
 }
 .plot {
+  position: relative;
   width: clamp(190px, 40cqw, 490px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  scroll-snap-align: center;
 }
 .marker {
   position: absolute;
@@ -119,3 +124,21 @@ button.marker:hover > img, button.marker:focus-visible > img { transform: transl
   .intro h1 { padding-right: 48px; }
   .intro .avatar { position: absolute; right: 5%; top: 24px; }
 }
+.unearthed-capsule .photo-icon { display: block; width: 58px; height: 58px; }
+.garden-unlock {
+  position: absolute;
+  top: 58px;
+  inset-inline: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.garden-unlock span:not(:empty) {
+  background: #fbf5df;
+  border-radius: 7px;
+  padding: 5px 9px;
+}
+.garden-unlock button { pointer-events: auto; }

@@ -34,7 +34,7 @@ export function CapsuleForm({ onCreate }) {
   const [kind, setKind] = useState(0);
   const [drafts, setDrafts] = useState(templates);
   const [timing, setTiming] = useState({});
-  const [custom, setCustom] = useState("");
+  const [custom, setCustom] = useState({ date: "", time: "" });
   const [images, setImages] = useState([]);
   const [cover, setCover] = useState(null);
   const [showSketch, setShowSketch] = useState(false);

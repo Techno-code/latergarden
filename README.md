@@ -25,11 +25,11 @@ Run `npm run build` to create the static site in `dist/`. After stopping the dev
 | Garden landscape and plot markers | `js/garden/scene.js`, `js/garden/markers.jsx` | `styles/garden.css` |
 | Opened capsule grid and sorting | `js/capsules/collection.jsx` | `styles/collection.css` |
 | New capsule form, sketching, and photo uploads | `js/capsules/create.jsx`, `js/capsules/sketch.jsx`, `js/capsules/photo.js` | `styles/capsule-form.css` |
-| Viewing, digging, and downloading capsules | `js/capsules/details.jsx`, `js/capsules/download.js` | `styles/capsule-details.css` |
+| Viewing and digging up capsules | `js/capsules/details.jsx` | `styles/capsule-details.css` |
 | Capsule thumbnails and badges | `js/capsules/thumbnail.jsx`, `js/shared/icons.jsx` | `styles/thumbnail.css` |
 
 Capsule storage and unlock status live in `js/capsules/storage.js`. The shared dialog and formatting helpers live in `js/shared/`. Shared styles are in `styles/base.css` and `styles/dialog.css`.
 
-## Storage and sharing
+## Storage
 
-Capsules are stored in the browser where they were created. Clearing site data removes them from that garden. Just after burying a capsule or after digging it up, use **Download to send** to export a standalone HTML capsule you can keep or send yourself. Unlock dates are enforced by the browser interface. The exported file contains the memory before the unlock date.
+Capsules are stored in the browser where they were created. Clearing site data removes them from that garden.

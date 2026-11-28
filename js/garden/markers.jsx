@@ -1,5 +1,5 @@
 import { CapsuleDates } from "../capsules/dates.jsx";
-import { CapsuleArtwork, CapsuleIcon } from "../shared/icons.jsx";
+import { CapsuleArtwork } from "../shared/icons.jsx";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { capsuleState } from "../capsules/storage.js";
 import { drawGarden } from "./scene.js";
@@ -20,7 +20,7 @@ function Plot({ capsule, number, status, onDig, onOpen }) {
       <img alt="" src={sign.image} draggable="false" />
       {status === "Opened" && (
         <span className="unearthed-capsule">
-          <CapsuleIcon kind={capsule.kind} />
+          <CapsuleArtwork capsule={capsule} />
         </span>
       )}
       <span className="plot-sign">
@@ -63,7 +63,7 @@ export function Garden({ capsules, now, onOpen, onDig }) {
   const ordered = useMemo(
     () =>
       capsules
-        .map((capsule) => ({ capsule }))
+        .map((capsule, index) => ({ capsule, number: index + 1 }))
         .sort((a, b) => a.capsule.at - b.capsule.at),
     [capsules],
   );
@@ -121,6 +121,22 @@ export function Garden({ capsules, now, onOpen, onDig }) {
     previousCount.current = capsules.length;
   }, [ordered, capsules]);
 
+  const readyPlots = ordered.filter(({ capsule }) => capsuleState(capsule, now) === "Ready");
+  const readyIndex = ordered.indexOf(readyPlots[0]);
+  const readyMessage = readyPlots.length === 1 ? "A capsule is ready to dig up!"
+    : readyPlots.length > 1 ? readyPlots.length + " capsules are ready to dig up!" : "";
+
+  function goToReady() {
+    const plot = track.current.children[readyIndex];
+    const button = plot.querySelector(".marker");
+    button.focus({ preventScroll: true });
+    const view = viewport.current;
+    view.scrollTo({
+      left: plot.offsetLeft + plot.offsetWidth / 2 - view.clientWidth / 2,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
   function browse(direction) {
     const view = viewport.current;
     view.scrollBy({
@@ -152,6 +168,10 @@ export function Garden({ capsules, now, onOpen, onDig }) {
             />
           ))}
         </div>
+      </div>
+      <div className="garden-unlock">
+        <span role="status">{readyMessage}</span>
+        {readyIndex >= 0 && <button className="secondary" onClick={goToReady}>Go to unlocked capsule</button>}
       </div>
       <div className="garden-controls">
         <button

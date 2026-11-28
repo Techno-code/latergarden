@@ -2,7 +2,6 @@ import gardenLogo from "./images/icon.jpg";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CapsuleCollection } from "./js/capsules/collection.jsx";
-import { downloadCapsule } from "./js/capsules/download.js";
 import { CapsuleForm } from "./js/capsules/create.jsx";
 import { CapsuleDetails } from "./js/capsules/details.jsx";
 import {
@@ -101,12 +100,6 @@ function App({ initialCapsules }) {
           <div className="actions">
             <button className="primary" onClick={() => setDialog(null)}>
               Back to garden
-            </button>
-            <button
-              className="secondary"
-              onClick={() => downloadCapsule(selected)}
-            >
-              Download to send
             </button>
           </div>
         </>

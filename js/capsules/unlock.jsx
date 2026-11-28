@@ -1,7 +1,7 @@
 const durations = ["1 week", "1 month", "1 year", "5 years", "Custom"];
 
 export function unlockTimestamp(choice, custom, start) {
-  if (choice === "Custom") return new Date(custom).getTime();
+  if (choice === "Custom") return new Date(custom.date + "T" + custom.time).getTime();
   if (!choice) return NaN;
   const date = new Date(start);
   if (choice === "1 week") {
@@ -29,11 +29,18 @@ export function UnlockPicker({ choice, onSelect, custom, onCustom }) {
         ))}
       </div>
       {choice === "Custom" && (
-        <>
-          <label htmlFor="unlock-at">Unlock date and time</label>
-          <input type="datetime-local" id="unlock-at" required value={custom}
-            onChange={(event) => onCustom(event.target.value)} />
-        </>
+        <div className="draft-fields">
+          <div>
+            <label htmlFor="unlock-date">Unlock date</label>
+            <input type="date" id="unlock-date" required value={custom.date}
+              onChange={(event) => onCustom({ ...custom, date: event.target.value })} />
+          </div>
+          <div>
+            <label htmlFor="unlock-time">Unlock time</label>
+            <input type="time" id="unlock-time" required value={custom.time}
+              onChange={(event) => onCustom({ ...custom, time: event.target.value })} />
+          </div>
+        </div>
       )}
     </fieldset>
   );
