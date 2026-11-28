@@ -8,10 +8,18 @@ From the project directory, run `python3 -m http.server 8000` and open http://lo
 
 ## Project files
 
-- `index.html` defines the garden page.
-- `style.css` styles the garden, capsule cards, and forms.
-- `art.js` draws the pixel-art landscape and capsule illustrations.
-- `app.js` handles drawing, photo uploads, unlock times, and capsule sharing.
+`index.html` contains the page layout. `app.js` starts the app and connects the features. Most feature changes can stay in the corresponding files below.
+
+| Feature | JavaScript | CSS |
+| --- | --- | --- |
+| Header, help, and storage info | `js/navigation.js` | `styles/navigation.css` |
+| Garden landscape and plot markers | `js/garden/scene.js`, `js/garden/markers.js` | `styles/garden.css` |
+| Capsule grid, filters, and sorting | `js/capsules/collection.js` | `styles/collection.css` |
+| New capsule form, sketching, and photo uploads | `js/capsules/create.js`, `js/capsules/sketch.js`, `js/capsules/photo.js` | `styles/capsule-form.css` |
+| Viewing, digging, and downloading capsules | `js/capsules/details.js`, `js/capsules/download.js` | `styles/capsule-details.css` |
+| Capsule thumbnails and badges | `js/capsules/thumbnail.js`, `js/shared/icons.js` | `styles/thumbnail.css` |
+
+Capsule storage and unlock status live in `js/capsules/storage.js`. Common dialog behavior and formatting helpers live in `js/shared/`. Shared styles are in `styles/base.css` and `styles/dialog.css`.
 
 ## Storage and sharing
 

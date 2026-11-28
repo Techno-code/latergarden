@@ -1,0 +1,92 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.tabs button,
+small,
+select,
+.cardfoot {
+  font-family: "Courier New", monospace;
+}
+.collection {
+  padding: 30px 0 55px;
+}
+small {
+  font-size: 14px;
+  letter-spacing: 0;
+  vertical-align: middle;
+  background: #e9eddf;
+  border: 1px solid #cfd7be;
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+select {
+  background: #fffef9;
+  border: 1px solid #cdd2c1;
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: 14px;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 18px 0;
+}
+.tabs button {
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: #61705b;
+}
+.tabs .active {
+  background: #e5ebd9;
+  font-weight: bold;
+  color: #345332;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+.card {
+  padding: 0;
+  text-align: left;
+  border: 1px solid #c8cfbc;
+  border-radius: 9px;
+  background: #fffef9;
+  overflow: hidden;
+}
+.card:hover {
+  border-color: #69825a;
+}
+.cardbody {
+  padding: 17px 18px 13px;
+}
+.card h3 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin: 7px 0 15px;
+}
+.cardfoot {
+  font-size: 12px;
+  color: #67715e;
+  border-top: 1px solid #e0e3d7;
+  padding-top: 11px;
+}
+.empty {
+  grid-column: 1/-1;
+  padding: 20px;
+  border: 1px dashed #bbc6ac;
+  border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+  #cards {
+    grid-template-columns: 1fr;
+  }
+  .tabs button {
+    padding: 7px 8px;
+  }
+}

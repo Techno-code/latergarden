@@ -1,0 +1,32 @@
+dialog {
+  width: min(490px, 94vw);
+  border: 1px solid #adb99f;
+  border-radius: 13px;
+  padding: 25px;
+  background: #fcfbf5;
+  color: inherit;
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #192b20aa;
+}
+dialog h2 {
+  font-size: 29px;
+}
+dialog .close {
+  float: right;
+  font-size: 22px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+.contentimg {
+  max-width: 100%;
+  max-height: 260px;
+  display: block;
+  margin: 12px auto;
+}

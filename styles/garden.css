@@ -1,0 +1,91 @@
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 42px 0 27px;
+}
+.eyebrow {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  font-weight: bold;
+  color: #5b704f;
+}
+.eyebrow span {
+  font-size: 19px;
+  vertical-align: middle;
+}
+h1 {
+  font-size: clamp(40px, 5vw, 66px);
+  letter-spacing: -3px;
+  line-height: 1.15;
+}
+h1 span {
+  color: #789349;
+}
+.land {
+  position: relative;
+  isolation: isolate;
+  border-radius: 12px;
+  border: 2px solid #566b42;
+  overflow: hidden;
+  background: #bbdbdf;
+}
+.land > canvas {
+  width: 100%;
+  height: clamp(205px, 20vw, 280px);
+  display: block;
+}
+.plot {
+  font-family: "Courier New", monospace;
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  background: #f8f9e9e8;
+  border: 1px solid #7e9a79;
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.marker {
+  position: absolute;
+  top: 58%;
+  transform: translateX(-50%);
+  font: bold 14px "Courier New";
+  background: #dfbb80;
+  border: 2px solid #78512f;
+  box-shadow:
+    inset 0 2px #f8db9b,
+    2px 2px #533e26;
+  padding: 3px 8px;
+  color: #573e27;
+}
+.marker:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 43%;
+  width: 5px;
+  height: 12px;
+  background: #946739;
+  border: 1px solid #684c2a;
+}
+.marker:hover {
+  filter: brightness(1.12);
+}
+
+@media (max-width: 700px) {
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    padding: 25px 0 20px;
+  }
+  .land > canvas {
+    height: 180px;
+  }
+  h1 {
+    letter-spacing: -2px;
+  }
+}
