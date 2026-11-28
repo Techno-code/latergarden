@@ -1,1 +1,43 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Latergarden — Time capsules</title><link rel="stylesheet" href="style.css"><header><div class="bar"><a class="brand" href="./"><span id="logo"></span>Latergarden</a><nav><button class="current" id="home">My garden</button><button id="help">How it works</button></nav><button class="avatar" id="profile" aria-label="Garden storage details">✿</button></div></header><main><section class="intro"><div><div class="eyebrow"><span>✳</span> TIME CAPSULE GARDEN</div><h1>My capsule garden<span>.</span></h1><p>A little patch of earth for memories you want to meet again.</p></div><button class="primary" id="new">＋ &nbsp;New capsule</button></section><section class="land" aria-label="Interactive capsule garden"><canvas id="scene" width="640" height="140"></canvas><span class="plot">✿ &nbsp; Garden plot</span><div id="markers"></div></section><section class="collection"><div class="row"><h2>My capsules <small id="count"></small></h2><select id="sort" aria-label="Sort capsules"><option value="soon">Unlock date</option><option value="recent">Newest first</option><option value="title">Title A–Z</option></select></div><div class="tabs" id="tabs"></div><div id="cards"></div></section></main><dialog id="modal"><div id="inside"></div></dialog><script src="art.js"></script><script src="app.js"></script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latergarden — Time capsules</title>
+<link rel="stylesheet" href="style.css">
+<header>
+    <div class="bar"><a class="brand" href="./"><span id="logo"></span>Latergarden</a>
+        <nav><button class="current" id="home">My garden</button><button id="help">How it works</button></nav><button
+            class="avatar" id="profile" aria-label="Garden storage details">✿</button>
+    </div>
+</header>
+<main>
+    <section class="intro">
+        <div>
+            <div class="eyebrow"><span>✳</span> TIME CAPSULE GARDEN</div>
+            <h1>My capsule garden<span>.</span></h1>
+            <p>A little patch of earth for memories you want to meet again.</p>
+        </div><button class="primary" id="new">＋ &nbsp;New capsule</button>
+    </section>
+    <section class="land" aria-label="Interactive capsule garden"><canvas id="scene" width="640"
+            height="140"></canvas><span class="plot">✿ &nbsp; Garden plot</span>
+        <div id="markers"></div>
+    </section>
+    <section class="collection">
+        <div class="row">
+            <h2>My capsules <small id="count"></small></h2><select id="sort" aria-label="Sort capsules">
+                <option value="soon">Unlock date</option>
+                <option value="recent">Newest first</option>
+                <option value="title">Title A–Z</option>
+            </select>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div id="cards"></div>
+    </section>
+</main>
+<dialog id="modal">
+    <div id="inside"></div>
+</dialog>
+<script src="art.js"></script>
+<script src="app.js"></script>
+
+</html>
