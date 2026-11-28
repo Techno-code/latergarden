@@ -18,7 +18,11 @@ function Plot({ capsule, number, status, onDig, onOpen }) {
   const marker = (
     <>
       <img alt="" src={sign.image} draggable="false" />
-      {status === "Opened" && <span className="unearthed-capsule"><CapsuleIcon kind={capsule.kind} /></span>}
+      {status === "Opened" && (
+        <span className="unearthed-capsule">
+          <CapsuleIcon kind={capsule.kind} />
+        </span>
+      )}
       <span className="plot-sign">
         <span className="sign-heading">
           <CapsuleArtwork capsule={capsule} />
@@ -106,7 +110,9 @@ export function Garden({ capsules, now, onOpen, onDig }) {
       const index = ordered.findIndex(
         (plot) => plot.number === capsules.length,
       );
-      const plot = track.current.children[index];
+      const plot = track.current?.children[index];
+      if (!plot || !viewport.current) return;
+
       viewport.current.scrollLeft =
         plot.offsetLeft +
         plot.offsetWidth / 2 -
