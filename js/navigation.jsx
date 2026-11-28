@@ -1,7 +1,7 @@
 export function Settings({ isPlaying, onToggleMusic }) {
   return (
     <section className="settings">
-      <button class="music button" type="button" onClick={onToggleMusic}>
+      <button class="music-button" type="button" onClick={onToggleMusic}>
         {isPlaying ? "♫ Music playing" : "♪ Play ambient music"}
       </button>
       <h3>How it works</h3>
