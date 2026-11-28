@@ -16,9 +16,8 @@ export function Settings({ isPlaying, onToggleMusic }) {
       </p>
       <h3>Storage and sharing</h3>
       <p>
-        Your garden lives in this browser on this device. Choose “Download to
-        send” just after burying a capsule or after opening it to keep a
-        separate copy.
+        Your garden lives in this browser on this device. DANGER: If you clear
+        your broswer cache, your capsules will be gone too!
       </p>
     </section>
   );
