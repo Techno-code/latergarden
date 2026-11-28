@@ -115,11 +115,11 @@ function App({ initialCapsules }) {
               className="header-icon"
               src={gardenLogo}
               alt="icon"
-              style={{ width: 50, height: 50, objectFit: "cover" }}
+              style={{ width: 70, height: 70, objectFit: "cover" }}
             />
-            <h2>
+            <h1>
               Latergarden<span>.</span>
-            </h2>
+            </h1>
           </div>
           <div className="garden-actions">
             <button
