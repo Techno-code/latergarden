@@ -1,3 +1,4 @@
+import ambientMusic from "./ambient-music.mp3";
 import gardenLogo from "./images/icon.jpg";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -168,7 +169,7 @@ function App({ initialCapsules }) {
             </h1>
             <audio
               ref={audioRef}
-              src="/ambient-music.mp3"
+              src={ambientMusic}
               loop
               preload="metadata"
             />

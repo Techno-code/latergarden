@@ -11,9 +11,13 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:8000. If you previously ran the Python server at this address, stop it first and use the same browser profile and address to access your existing capsules.
+Open the URL printed by Vite. Capsules saved under a previous local address are available when you use that same address and browser profile.
 
 Run `npm run build` to create the static site in `dist/`. After stopping the development server, use `npm run preview` to check the build locally.
+
+## Deploy on Vercel
+
+Import the repository and leave the Root Directory at the repository root. The checked-in Vercel configuration uses the Vite preset, runs `npm run build`, and serves `dist/`.
 
 ## Project files
 
