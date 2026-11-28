@@ -44,6 +44,6 @@ export function saveCapsules(next) {
     return false;
   }
 }
-export function capsuleState(c) {
-  return c.opened ? "Opened" : Date.now() >= c.at ? "Ready" : "Buried";
+export function capsuleState(c, now = Date.now()) {
+  return c.opened ? "Opened" : now >= c.at ? "Ready" : "Buried";
 }

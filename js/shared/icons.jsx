@@ -1,7 +1,18 @@
-export function drawIcon(kind) {
-  let c = document.createElement("canvas");
-  c.width = c.height = 48;
-  let ctx = c.getContext("2d");
+import { useEffect, useRef } from "react";
+
+export function CapsuleIcon({ kind }) {
+  const canvas = useRef(null);
+
+  useEffect(() => {
+    drawIcon(canvas.current, kind);
+  }, [kind]);
+
+  return <canvas ref={canvas} width="48" height="48" aria-hidden="true" />;
+}
+
+function drawIcon(canvas, kind) {
+  const ctx = canvas.getContext("2d");
+  ctx.reset();
   let p = (x, y, w, h, col) => {
     ctx.fillStyle = col;
     ctx.fillRect(x, y, w, h);
@@ -16,7 +27,7 @@ export function drawIcon(kind) {
     p(25, 8, 14, 10, "#759a4c");
     p(23, 16, 9, 5, dark);
     p(13, 37, 24, 5, "#93734a");
-    return c;
+    return;
   }
   ctx.translate(24, 24);
   ctx.rotate(kind === 1 ? -0.14 : 0.18);
@@ -54,5 +65,4 @@ export function drawIcon(kind) {
     }
     p(17, 35, 12, 1, "#a8a18c");
   }
-  return c;
 }

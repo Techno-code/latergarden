@@ -4,22 +4,31 @@ A pixel-art garden for time capsules. Write a note, draw a sketch, or attach a p
 
 ## Run locally
 
-From the project directory, run `python3 -m http.server 8000` and open http://localhost:8000 in your browser. The site uses vanilla JavaScript, HTML, CSS, and the Canvas API. No build step or API keys are required.
+Latergarden uses React, Vite, CSS, and the Canvas API. It requires Node.js 20.19+ or 22.12+.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:8000. If you previously ran the Python server at this address, stop it first and use the same browser profile and address to access your existing capsules.
+
+Run `npm run build` to create the static site in `dist/`. After stopping the development server, use `npm run preview` to check the build locally.
 
 ## Project files
 
-`index.html` contains the page layout. `app.js` starts the app and connects the features. Most feature changes can stay in the corresponding files below.
+`index.html` mounts the app. `app.jsx` manages capsule state and connects the React components.
 
-| Feature | JavaScript | CSS |
+| Feature | Source | CSS |
 | --- | --- | --- |
-| Header, help, and storage info | `js/navigation.js` | `styles/navigation.css` |
-| Garden landscape and plot markers | `js/garden/scene.js`, `js/garden/markers.js` | `styles/garden.css` |
-| Capsule grid, filters, and sorting | `js/capsules/collection.js` | `styles/collection.css` |
-| New capsule form, sketching, and photo uploads | `js/capsules/create.js`, `js/capsules/sketch.js`, `js/capsules/photo.js` | `styles/capsule-form.css` |
-| Viewing, digging, and downloading capsules | `js/capsules/details.js`, `js/capsules/download.js` | `styles/capsule-details.css` |
-| Capsule thumbnails and badges | `js/capsules/thumbnail.js`, `js/shared/icons.js` | `styles/thumbnail.css` |
+| Header, help, and storage info | `js/navigation.jsx` | `styles/navigation.css` |
+| Garden landscape and plot markers | `js/garden/scene.js`, `js/garden/markers.jsx` | `styles/garden.css` |
+| Capsule grid, filters, and sorting | `js/capsules/collection.jsx` | `styles/collection.css` |
+| New capsule form, sketching, and photo uploads | `js/capsules/create.jsx`, `js/capsules/sketch.jsx`, `js/capsules/photo.js` | `styles/capsule-form.css` |
+| Viewing, digging, and downloading capsules | `js/capsules/details.jsx`, `js/capsules/download.js` | `styles/capsule-details.css` |
+| Capsule thumbnails and badges | `js/capsules/thumbnail.jsx`, `js/shared/icons.jsx` | `styles/thumbnail.css` |
 
-Capsule storage and unlock status live in `js/capsules/storage.js`. Common dialog behavior and formatting helpers live in `js/shared/`. Shared styles are in `styles/base.css` and `styles/dialog.css`.
+Capsule storage and unlock status live in `js/capsules/storage.js`. The shared dialog and formatting helpers live in `js/shared/`. Shared styles are in `styles/base.css` and `styles/dialog.css`.
 
 ## Storage and sharing
 
