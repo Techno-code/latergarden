@@ -4,7 +4,11 @@ import { CapsuleCollection } from "./js/capsules/collection.jsx";
 import { downloadCapsule } from "./js/capsules/download.js";
 import { CapsuleForm } from "./js/capsules/create.jsx";
 import { CapsuleDetails } from "./js/capsules/details.jsx";
-import { capsuleState, loadCapsules, saveCapsules } from "./js/capsules/storage.js";
+import {
+  capsuleState,
+  loadCapsules,
+  saveCapsules,
+} from "./js/capsules/storage.js";
 import { Garden } from "./js/garden/markers.jsx";
 import { Settings } from "./js/navigation.jsx";
 import { Dialog } from "./js/shared/dialog.jsx";
@@ -77,10 +81,20 @@ function App({ initialCapsules }) {
       dialogTitle = "Capsule buried";
       dialogContent = (
         <>
-          <p>Look for a mound of fresh soil. A flower will bloom when it’s time to dig.</p>
+          <p>
+            Look for a mound of fresh soil. A flower will bloom when it’s time
+            to dig.
+          </p>
           <div className="actions">
-            <button className="primary" onClick={() => setDialog(null)}>Back to garden</button>
-            <button className="secondary" onClick={() => downloadCapsule(selected)}>Download to send</button>
+            <button className="primary" onClick={() => setDialog(null)}>
+              Back to garden
+            </button>
+            <button
+              className="secondary"
+              onClick={() => downloadCapsule(selected)}
+            >
+              Download to send
+            </button>
           </div>
         </>
       );
@@ -95,15 +109,40 @@ function App({ initialCapsules }) {
     <>
       <main>
         <section className="intro">
-          <h1>My capsule garden<span>.</span></h1>
+          <div className="header">
+            <img
+              src="icon.png"
+              alt="icon"
+              style={{ width: 50, height: 50, objectFit: "cover" }}
+            />
+            <h2>
+              Latergarden<span>.</span>
+            </h2>
+          </div>
           <div className="garden-actions">
-            <button className="primary" id="new" onClick={() => setDialog({ type: "create" })}>
+            <button
+              className="primary"
+              id="new"
+              onClick={() => setDialog({ type: "create" })}
+            >
               + &nbsp;New capsule
             </button>
-            <button className="avatar" title="Settings" aria-label="Settings" onClick={() => setDialog({ type: "settings" })}>✿</button>
+            <button
+              className="avatar"
+              title="Settings"
+              aria-label="Settings"
+              onClick={() => setDialog({ type: "settings" })}
+            >
+              ✿
+            </button>
           </div>
         </section>
-        <Garden capsules={capsules} now={now} onOpen={openCapsule} onDig={digUpCapsule} />
+        <Garden
+          capsules={capsules}
+          now={now}
+          onOpen={openCapsule}
+          onDig={digUpCapsule}
+        />
         <CapsuleCollection capsules={capsules} onOpen={openCapsule} />
       </main>
       <Dialog title={dialogTitle} onClose={() => setDialog(null)}>
