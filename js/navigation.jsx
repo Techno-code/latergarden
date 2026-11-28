@@ -11,7 +11,7 @@ export function Settings({ isPlaying, onToggleMusic }) {
       </p>
       <p>
         A mound marks a buried memory. Browse earlier and later plots, then dig
-        where a golden flower blooms. An open hollow marks a memory you’ve
+        where a golden flower blooms. An open hollow marks a memory you've
         already uncovered.
       </p>
       <h3>Storage and sharing</h3>
