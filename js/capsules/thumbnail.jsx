@@ -1,4 +1,4 @@
-import { CapsuleIcon } from "../shared/icons.jsx";
+import { CapsuleArtwork } from "../shared/icons.jsx";
 
 const colors = ["#e4ead8", "#f2e6cc", "#e0e9e8"];
 const labels = {
@@ -7,10 +7,10 @@ const labels = {
   Opened: "✓ Opened",
 };
 
-export function CapsuleThumbnail({ kind, status, large = false }) {
+export function CapsuleThumbnail({ capsule, status, large = false }) {
   return (
-    <div className={large ? "thumb hero" : "thumb"} style={{ backgroundColor: colors[kind] }}>
-      <CapsuleIcon kind={kind} />
+    <div className={large ? "thumb hero" : "thumb"} style={{ backgroundColor: colors[capsule.kind] }}>
+      <CapsuleArtwork capsule={capsule} />
       <span className="status">{labels[status]}</span>
     </div>
   );

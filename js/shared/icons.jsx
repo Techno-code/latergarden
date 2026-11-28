@@ -1,5 +1,12 @@
 import { useEffect, useRef } from "react";
 
+export function CapsuleArtwork({ capsule }) {
+  if (capsule.usePhotoIcon && capsule.photo) {
+    return <img className="photo-icon" src={capsule.photo} alt="" draggable="false" />;
+  }
+  return <CapsuleIcon kind={capsule.kind} />;
+}
+
 export function CapsuleIcon({ kind }) {
   const canvas = useRef(null);
 

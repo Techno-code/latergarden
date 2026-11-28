@@ -4,12 +4,6 @@
   justify-content: space-between;
   gap: 15px;
 }
-.tabs button,
-small,
-select,
-.cardfoot {
-  font-family: "Courier New", monospace;
-}
 .collection {
   padding: 30px 0 55px;
 }
@@ -29,23 +23,8 @@ select {
   padding: 9px 11px;
   font-size: 14px;
 }
-.tabs {
-  display: flex;
-  gap: 6px;
-  margin: 18px 0;
-}
-.tabs button {
-  border-radius: 5px;
-  padding: 7px 12px;
-  font-size: 13px;
-  color: #61705b;
-}
-.tabs .active {
-  background: #e5ebd9;
-  font-weight: bold;
-  color: #345332;
-}
 #cards {
+  margin-top: 18px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 17px;
@@ -85,8 +64,5 @@ select {
 @media (max-width: 700px) {
   #cards {
     grid-template-columns: 1fr;
-  }
-  .tabs button {
-    padding: 7px 8px;
   }
 }

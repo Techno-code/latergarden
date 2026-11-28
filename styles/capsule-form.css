@@ -23,3 +23,48 @@ textarea {
   border: 1px solid #aab8a0;
   touch-action: none;
 }
+.icon-picker {
+  border: 0;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.icon-picker legend {
+  font-size: 14px;
+  font-weight: bold;
+}
+.icon-picker > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.icon-picker label {
+  display: grid;
+  justify-items: center;
+  position: relative;
+  min-width: 66px;
+  margin: 5px 0;
+  padding: 5px 8px;
+  border: 1px solid #c9c5ad;
+  border-radius: 7px;
+  background: #faf7ec;
+  cursor: pointer;
+}
+.icon-picker label:has(:checked) {
+  background: #e4ecd7;
+  box-shadow: inset 0 0 0 2px #547047;
+}
+.icon-picker label:focus-within {
+  outline: 2px solid #613d77;
+  outline-offset: 2px;
+}
+.icon-picker input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}
+.icon-picker canvas, .icon-picker .photo-icon {
+  width: 40px;
+  height: 40px;
+}

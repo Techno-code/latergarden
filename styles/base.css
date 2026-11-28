@@ -3,13 +3,10 @@
 }
 body {
   margin: 0;
-  background: #fbfaf5;
+  background: #faf6e9;
   color: #293c2a;
-  font:
-    16px Arial,
-    sans-serif;
+  font: 17px/1.4 Georgia, "Times New Roman", serif;
 }
-.bar,
 main {
   max-width: 1270px;
   margin: auto;
@@ -31,7 +28,6 @@ button {
 h1,
 h2,
 h3 {
-  font-family: Georgia, serif;
   margin: 0;
   font-weight: normal;
 }

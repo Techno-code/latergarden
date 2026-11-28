@@ -1,34 +1,11 @@
-import { CapsuleIcon } from "./shared/icons.jsx";
-
-export function Navigation({ onHome, onHelp, onStorage }) {
+export function Settings() {
   return (
-    <header>
-      <div className="bar">
-        <a className="brand" href="./"><span id="logo"><CapsuleIcon kind={3} /></span>Latergarden</a>
-        <nav>
-          <button className="current" onClick={onHome}>My garden</button>
-          <button onClick={onHelp}>How it works</button>
-        </nav>
-        <button className="avatar" aria-label="Garden storage details" onClick={onStorage}>
-          ✿
-        </button>
-      </div>
-    </header>
-  );
-}
-
-export function Help() {
-  return (
-    <>
-      <p><b>1. Fill a capsule.</b> Write a note, sketch something, or add a photo.</p>
-      <p><b>2. Bury it.</b> Pick a recipient and an unlock time. Your garden keeps the capsule in this browser.</p>
-      <p><b>3. Dig it up.</b> Return when the timer ends. For someone else, choose “Download to send” and share the HTML file. They can open it in their browser and dig on the chosen date.</p>
-    </>
-  );
-}
-
-export function StorageInfo() {
-  return (
-    <p>Your capsules are saved in this browser on this device. Download a capsule to keep a separate copy or send it to someone.</p>
+    <section className="settings">
+      <h3>How it works</h3>
+      <p>Write a note, sketch a picture, or tuck in a photo. Choose an unlock time and bury your capsule.</p>
+      <p>A mound marks a buried memory. Browse earlier and later plots, then dig where a golden flower blooms. An open hollow marks a memory you’ve already uncovered.</p>
+      <h3>Storage and sharing</h3>
+      <p>Your garden lives in this browser on this device. Choose “Download to send” just after burying a capsule or after opening it to keep a separate copy.</p>
+    </section>
   );
 }

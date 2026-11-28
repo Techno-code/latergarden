@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { CapsuleIcon } from "../shared/icons.jsx";
 import { readPhoto } from "./photo.js";
 import { SketchPad } from "./sketch.jsx";
 import { day } from "./storage.js";
@@ -13,6 +14,7 @@ function defaultUnlockTime() {
 export function CapsuleForm({ onCreate }) {
   const [unlockTime] = useState(defaultUnlockTime);
   const [showSketch, setShowSketch] = useState(false);
+  const [icon, setIcon] = useState(0);
   const [marked, setMarked] = useState(false);
   const [photo, setPhoto] = useState("");
   const [loadingPhoto, setLoadingPhoto] = useState(false);
@@ -39,6 +41,20 @@ export function CapsuleForm({ onCreate }) {
     } finally {
       if (request === photoRequest.current) setLoadingPhoto(false);
     }
+  }
+
+  function removePhoto() {
+    photoRequest.current++;
+    fileInput.current.value = "";
+    setPhoto("");
+    setLoadingPhoto(false);
+    setError("");
+    if (icon === "photo") setIcon(0);
+  }
+
+  function removeSketch() {
+    setMarked(false);
+    setShowSketch(false);
   }
 
   function submit(event) {
@@ -73,7 +89,8 @@ export function CapsuleForm({ onCreate }) {
       created: Date.now(),
       photo,
       drawing: marked ? pad.current.toDataURL() : "",
-      kind: photo || marked ? 2 : 1,
+      kind: icon === "photo" ? 2 : icon,
+      usePhotoIcon: icon === "photo",
     });
   }
 
@@ -88,23 +105,38 @@ export function CapsuleForm({ onCreate }) {
       <label htmlFor="note">Your note</label>
       <textarea id="note" name="note" placeholder="Dear future me…" />
       <div className="actions">
-        <button
-          type="button"
-          className="secondary"
-          id="draw"
-          aria-controls="sketch"
-          aria-expanded={showSketch}
-          onClick={() => setShowSketch(!showSketch)}
-        >
-          ✎ Draw
-        </button>
+        {!showSketch && (
+          <button type="button" className="secondary" id="draw" onClick={() => setShowSketch(true)}>
+            ✎ Draw
+          </button>
+        )}
         <button type="button" className="secondary" id="addphoto" onClick={() => fileInput.current.click()}>
-          ▧ Add image
+          {photo ? "Replace image" : "▧ Add image"}
         </button>
       </div>
       <input ref={fileInput} type="file" id="file" accept="image/*" hidden onChange={selectPhoto} />
       {photo && <img className="contentimg" id="preview" src={photo} alt="Selected photo" />}
-      <SketchPad pad={pad} hidden={!showSketch} onMark={setMarked} />
+      {(photo || loadingPhoto) && (
+        <button type="button" className="secondary" onClick={removePhoto}>Remove image</button>
+      )}
+      {showSketch && <SketchPad pad={pad} onMark={setMarked} onRemove={removeSketch} />}
+      <fieldset className="icon-picker">
+        <legend>Garden sign icon</legend>
+        <div>
+          {["Jar", "Letter", "Snapshot", ...(photo ? ["My photo"] : [])].map((label, index) => {
+            const value = index === 3 ? "photo" : index;
+            return (
+              <label key={label}>
+                <input type="radio" name="signIcon" checked={icon === value} onChange={() => setIcon(value)} />
+                {value === "photo"
+                  ? <img className="photo-icon" src={photo} alt="" />
+                  : <CapsuleIcon kind={value} />}
+                {label}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
       <p id="error" role="alert">{error}</p>
       <button className="primary" type="submit">Bury capsule</button>
     </form>

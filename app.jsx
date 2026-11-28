@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CapsuleCollection } from "./js/capsules/collection.jsx";
+import { downloadCapsule } from "./js/capsules/download.js";
 import { CapsuleForm } from "./js/capsules/create.jsx";
 import { CapsuleDetails } from "./js/capsules/details.jsx";
 import { capsuleState, loadCapsules, saveCapsules } from "./js/capsules/storage.js";
 import { Garden } from "./js/garden/markers.jsx";
-import { Help, Navigation, StorageInfo } from "./js/navigation.jsx";
+import { Settings } from "./js/navigation.jsx";
 import { Dialog } from "./js/shared/dialog.jsx";
 import "./styles/base.css";
 import "./styles/navigation.css";
@@ -19,7 +20,6 @@ import "./styles/capsule-details.css";
 function App({ initialCapsules }) {
   const [capsules, setCapsules] = useState(initialCapsules);
   const savedCapsules = useRef(initialCapsules);
-  const [filter, setFilter] = useState("All");
   const [dialog, setDialog] = useState(null);
   const [now, setNow] = useState(Date.now);
 
@@ -42,22 +42,20 @@ function App({ initialCapsules }) {
 
   function createCapsule(capsule) {
     if (save((current) => [...current, capsule])) {
-      setFilter("All");
-      openCapsule(capsule.id);
+      setDialog({ type: "planted", id: capsule.id });
     }
   }
 
   function digUpCapsule(id) {
-    save((current) =>
+    const target = savedCapsules.current.find((capsule) => capsule.id === id);
+    if (!target || capsuleState(target) !== "Ready") return;
+    const openedAt = Date.now();
+    const saved = save((current) =>
       current.map((capsule) =>
-        capsule.id === id ? { ...capsule, opened: true } : capsule,
+        capsule.id === id ? { ...capsule, opened: true, openedAt } : capsule,
       ),
     );
-  }
-
-  function goHome() {
-    setFilter("All");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (saved) openCapsule(id);
   }
 
   const selected = capsules.find((capsule) => capsule.id === dialog?.id);
@@ -70,52 +68,43 @@ function App({ initialCapsules }) {
       dialogContent = <CapsuleForm onCreate={createCapsule} />;
       break;
     case "capsule":
-      dialogTitle = selected.title;
+      if (selected?.opened) {
+        dialogTitle = selected.title;
+        dialogContent = <CapsuleDetails capsule={selected} />;
+      }
+      break;
+    case "planted":
+      dialogTitle = "Capsule buried";
       dialogContent = (
-        <CapsuleDetails
-          key={selected.id}
-          capsule={selected}
-          status={capsuleState(selected, now)}
-          onDig={digUpCapsule}
-        />
+        <>
+          <p>Look for a mound of fresh soil. A flower will bloom when it’s time to dig.</p>
+          <div className="actions">
+            <button className="primary" onClick={() => setDialog(null)}>Back to garden</button>
+            <button className="secondary" onClick={() => downloadCapsule(selected)}>Download to send</button>
+          </div>
+        </>
       );
       break;
-    case "help":
-      dialogTitle = "How it works";
-      dialogContent = <Help />;
-      break;
-    case "storage":
-      dialogTitle = "My garden";
-      dialogContent = <StorageInfo />;
+    case "settings":
+      dialogTitle = "Settings";
+      dialogContent = <Settings />;
       break;
   }
 
   return (
     <>
-      <Navigation
-        onHome={goHome}
-        onHelp={() => setDialog({ type: "help" })}
-        onStorage={() => setDialog({ type: "storage" })}
-      />
       <main>
         <section className="intro">
-          <div>
-            <div className="eyebrow"><span>✳</span> TIME CAPSULE GARDEN</div>
-            <h1>My capsule garden<span>.</span></h1>
-            <p>A little patch of earth for memories you want to meet again.</p>
+          <h1>My capsule garden<span>.</span></h1>
+          <div className="garden-actions">
+            <button className="primary" id="new" onClick={() => setDialog({ type: "create" })}>
+              + &nbsp;New capsule
+            </button>
+            <button className="avatar" title="Settings" aria-label="Settings" onClick={() => setDialog({ type: "settings" })}>✿</button>
           </div>
-          <button className="primary" id="new" onClick={() => setDialog({ type: "create" })}>
-            + &nbsp;New capsule
-          </button>
         </section>
-        <Garden capsules={capsules} now={now} onOpen={openCapsule} />
-        <CapsuleCollection
-          capsules={capsules}
-          now={now}
-          filter={filter}
-          onFilter={setFilter}
-          onOpen={openCapsule}
-        />
+        <Garden capsules={capsules} now={now} onOpen={openCapsule} onDig={digUpCapsule} />
+        <CapsuleCollection capsules={capsules} onOpen={openCapsule} />
       </main>
       <Dialog title={dialogTitle} onClose={() => setDialog(null)}>
         {dialogContent}

@@ -9,7 +9,7 @@ function point(event) {
   ];
 }
 
-export function SketchPad({ pad, hidden, onMark }) {
+export function SketchPad({ pad, onMark, onRemove }) {
   const pointer = useRef(null);
 
   function startDrawing(event) {
@@ -48,7 +48,7 @@ export function SketchPad({ pad, hidden, onMark }) {
   }
 
   return (
-    <div id="sketch" hidden={hidden}>
+    <div id="sketch">
       <label htmlFor="pad">Sketch</label>
       <canvas
         ref={pad}
@@ -61,7 +61,10 @@ export function SketchPad({ pad, hidden, onMark }) {
         onPointerCancel={stopDrawing}
         onLostPointerCapture={stopDrawing}
       />
-      <button type="button" className="secondary" id="clear" onClick={clear}>Clear sketch</button>
+      <div className="actions">
+        <button type="button" className="secondary" id="clear" onClick={clear}>Clear drawing</button>
+        <button type="button" className="secondary" onClick={onRemove}>Remove sketch</button>
+      </div>
     </div>
   );
 }

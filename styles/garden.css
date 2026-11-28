@@ -2,90 +2,120 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 42px 0 27px;
-}
-.eyebrow {
-  font-family: "Courier New", monospace;
-  font-size: 12px;
-  letter-spacing: 1.6px;
-  font-weight: bold;
-  color: #5b704f;
-}
-.eyebrow span {
-  font-size: 19px;
-  vertical-align: middle;
+  gap: 16px;
+  padding: 44px 0 24px;
 }
 h1 {
-  font-size: clamp(40px, 5vw, 66px);
-  letter-spacing: -3px;
-  line-height: 1.15;
+  font-size: clamp(38px, 5vw, 66px);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
 }
-h1 span {
-  color: #789349;
-}
+h1 span { color: #829150; }
 .land {
   position: relative;
-  isolation: isolate;
-  border-radius: 12px;
-  border: 2px solid #566b42;
+  border: 2px solid #687247;
+  border-radius: 14px;
+  background: #afd3d0;
+  box-shadow: 0 4px 0 #ddd6b9;
   overflow: hidden;
-  background: #bbdbdf;
+  cursor: url("../js/garden/art/shovel.png") 4 30, crosshair;
 }
-.land > canvas {
-  width: 100%;
-  height: clamp(205px, 20vw, 280px);
-  display: block;
+.garden-scroll {
+  overflow-x: auto;
+  container-type: inline-size;
+  scrollbar-color: #93805b #eadfc6;
+}
+.garden-track {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  width: max-content;
+  min-width: 100%;
+  height: clamp(390px, 60svh, 680px);
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  image-rendering: pixelated;
 }
 .plot {
-  font-family: "Courier New", monospace;
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  background: #f8f9e9e8;
-  border: 1px solid #7e9a79;
-  border-radius: 5px;
-  padding: 6px 10px;
-  font-size: 12px;
-  font-weight: bold;
+  width: clamp(190px, 40cqw, 490px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 .marker {
   position: absolute;
-  top: 58%;
-  transform: translateX(-50%);
-  font: bold 14px "Courier New";
-  background: #dfbb80;
-  border: 2px solid #78512f;
-  box-shadow:
-    inset 0 2px #f8db9b,
-    2px 2px #533e26;
-  padding: 3px 8px;
-  color: #573e27;
+  top: 70%;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 6px;
+  padding: 0 6px;
+  cursor: inherit;
+  font-weight: bold;
 }
-.marker:after {
-  content: "";
+.marker > img {
   position: absolute;
-  top: 100%;
-  left: 43%;
-  width: 5px;
-  height: 12px;
-  background: #946739;
-  border: 1px solid #684c2a;
+  bottom: 100%;
+  width: 64px;
+  image-rendering: pixelated;
 }
-.marker:hover {
-  filter: brightness(1.12);
+.unearthed-capsule {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  pointer-events: none;
 }
-
-@media (max-width: 700px) {
-  .intro {
-    align-items: start;
-    flex-direction: column;
-    padding: 25px 0 20px;
-  }
-  .land > canvas {
-    height: 180px;
-  }
-  h1 {
-    letter-spacing: -2px;
-  }
+.unearthed-capsule canvas {
+  display: block;
+  width: 58px;
+  height: 58px;
+}
+.marker.ready > img { width: 76px; }
+.plot-sign {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.25;
+  padding: 4px 10px 6px;
+  border: 2px solid #795b39;
+  border-radius: 5px;
+  background: #eed7ac;
+  color: #4d3829;
+  box-shadow: 0 3px #624a36;
+}
+.sign-heading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sign-heading canvas, .sign-heading .photo-icon {
+  width: 32px;
+  height: 32px;
+}
+.ready .plot-sign { background: #ffe299; }
+.opened .plot-sign { background: #e5e9d6; }
+button.marker:hover > img, button.marker:focus-visible > img { transform: translateY(-3px); }
+.garden-controls {
+  position: absolute;
+  inset: 14px 14px auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.garden-controls button {
+  pointer-events: auto;
+  cursor: inherit;
+  padding: 8px 13px;
+  border: 1px solid #8a9373;
+  border-radius: 15px;
+  background: #fbf5df;
+  color: #3e513a;
+}
+.garden-controls button:disabled { opacity: 0.55; }
+:focus-visible { outline: 3px solid #613d77; outline-offset: 2px; }
+.garden-scroll:focus-visible { outline-offset: -4px; }
+@media (max-width: 620px) {
+  .intro { display: grid; padding: 24px 0 18px; }
+  .intro h1 { padding-right: 48px; }
+  .intro .avatar { position: absolute; right: 5%; top: 24px; }
 }
