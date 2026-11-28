@@ -111,7 +111,8 @@ function App({ initialCapsules }) {
         <section className="intro">
           <div className="header">
             <img
-              src="icon.png"
+              className="header-icon"
+              src="icon.jpg"
               alt="icon"
               style={{ width: 50, height: 50, objectFit: "cover" }}
             />

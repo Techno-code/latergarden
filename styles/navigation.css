@@ -3,6 +3,10 @@
   gap: 1rem;
 }
 
+.header-icon {
+  border-radius: 10px;
+}
+
 .garden-actions {
   display: flex;
   gap: 12px;
