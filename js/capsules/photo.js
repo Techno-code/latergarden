@@ -11,3 +11,7 @@ export async function readPhoto(file) {
     image.close();
   }
 }
+
+export function capsulePhotos(capsule) {
+  return capsule.photos ?? (capsule.photo ? [capsule.photo] : []);
+}

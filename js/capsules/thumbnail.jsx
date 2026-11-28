@@ -1,6 +1,6 @@
 import { CapsuleArtwork } from "../shared/icons.jsx";
 
-const colors = ["#e4ead8", "#f2e6cc", "#e0e9e8"];
+const colors = ["#e4ead8", "#f2e6cc", "#e0e9e8", "#eee8da"];
 const labels = {
   Ready: "✦ Ready to dig",
   Buried: "◷ Buried",

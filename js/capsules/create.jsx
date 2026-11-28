@@ -1,209 +1,103 @@
 import { useRef, useState } from "react";
 import { CapsuleIcon } from "../shared/icons.jsx";
-import { readPhoto } from "./photo.js";
+import { PhotoGallery } from "./photos.jsx";
 import { SketchPad } from "./sketch.jsx";
-import { day } from "./storage.js";
+import { UnlockPicker, unlockTimestamp } from "./unlock.jsx";
 
-function defaultUnlockTime() {
-  const tomorrow = new Date(Date.now() + day);
-  return new Date(tomorrow - tomorrow.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 16);
-}
+const templates = [
+  { name: "Jar", prompt: "What would you like your future self to remember?", title: "Hello future me!", to: "Myself", note: "Dear future me," },
+  { name: "Letter", prompt: "Who would you love to surprise with a letter?", title: "A letter for you", to: "", note: "Dear friend," },
+  { name: "Snapshot", prompt: "Start with a picture of your life today. What was happening just outside the frame?", title: "Life lately", to: "Myself", note: "" },
+  { name: "Blank template", prompt: "", title: "", to: "", note: "" },
+];
 
 export function CapsuleForm({ onCreate }) {
-  const [unlockDateTime] = useState(defaultUnlockTime);
-  const [unlockDate, unlockTime] = unlockDateTime.split("T");
+  const [kind, setKind] = useState(0);
+  const [drafts, setDrafts] = useState(templates);
+  const [timing, setTiming] = useState({});
+  const [custom, setCustom] = useState("");
+  const [images, setImages] = useState([]);
+  const [cover, setCover] = useState(null);
   const [showSketch, setShowSketch] = useState(false);
-  const [icon, setIcon] = useState(0);
   const [marked, setMarked] = useState(false);
-  const [photo, setPhoto] = useState("");
-  const [loadingPhoto, setLoadingPhoto] = useState(false);
   const [error, setError] = useState("");
   const pad = useRef(null);
-  const fileInput = useRef(null);
-  const photoRequest = useRef(0);
+  const draft = drafts[kind];
+  const choice = timing[kind] ?? (kind === 3 ? "" : "1 week");
 
-  async function selectPhoto(event) {
-    const file = event.currentTarget.files[0];
-    if (!file) return;
-
-    const request = ++photoRequest.current;
-    setLoadingPhoto(true);
-    try {
-      const data = await readPhoto(file);
-      if (request !== photoRequest.current) return;
-      setPhoto(data);
-      setError("");
-    } catch {
-      if (request === photoRequest.current) {
-        setError("Choose a supported image such as a JPEG or PNG.");
-      }
-    } finally {
-      if (request === photoRequest.current) setLoadingPhoto(false);
-    }
-  }
-
-  function removePhoto() {
-    photoRequest.current++;
-    fileInput.current.value = "";
-    setPhoto("");
-    setLoadingPhoto(false);
-    setError("");
-    if (icon === "photo") setIcon(0);
-  }
-
-  function removeSketch() {
-    setMarked(false);
-    setShowSketch(false);
+  function edit(event) {
+    const { name, value } = event.target;
+    setDrafts((current) => current.map((item, index) =>
+      index === kind ? { ...item, [name]: value } : item
+    ));
   }
 
   function submit(event) {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const title = fields.get("title").trim();
-    const to = fields.get("to").trim();
-    const note = fields.get("note").trim();
-    const at = new Date(
-      `${fields.get("date")}T${fields.get("time")}`,
-    ).getTime();
-    const message =
-      !title || !to
-        ? "Add a name and recipient."
-        : !(at > Date.now())
-          ? "Choose a future unlock time."
-          : loadingPhoto
-            ? "Your image is still loading."
-            : !note && !marked && !photo
-              ? "Add a note, drawing, or image first."
-              : "";
+    const created = Date.now();
+    const at = unlockTimestamp(choice, custom, created);
+    const title = draft.title.trim();
+    const to = draft.to.trim();
+    const note = draft.note.trim();
+    if (!title || !to) return setError("Add a name and recipient.");
+    if (!(at > created)) return setError("Choose a future unlock time.");
+    if (images.some((image) => image.failed)) return setError("Remove unreadable images to continue.");
+    if (images.some((image) => !image.data)) return setError("Your images are still loading.");
+    if (!note && !marked && !images.length) return setError("Add a note, drawing, or image first.");
 
-    if (message) {
-      setError(message);
-      return;
-    }
-
+    const coverIndex = images.findIndex((image) => image.id === cover);
     onCreate({
-      title,
-      to,
-      note,
-      at,
-      id: crypto.randomUUID(),
-      created: Date.now(),
-      photo,
+      id: crypto.randomUUID(), kind, title, to, note, at, created,
+      photos: images.map((image) => image.data),
+      ...(coverIndex >= 0 && { signPhotoIndex: coverIndex }),
       drawing: marked ? pad.current.toDataURL() : "",
-      kind: icon === "photo" ? 2 : icon,
-      usePhotoIcon: icon === "photo",
     });
   }
 
+  const gallery = (
+    <PhotoGallery images={images} setImages={setImages} cover={cover} setCover={setCover} />
+  );
+
   return (
     <form id="form" onSubmit={submit}>
-      <label htmlFor="title">Capsule name</label>
-      <input
-        id="title"
-        name="title"
-        required
-        maxLength={80}
-        placeholder="A memory to come back to"
-      />
-      <label htmlFor="to">For</label>
-      <input id="to" name="to" defaultValue="Myself" required maxLength={70} />
-      <label htmlFor="date">Unlock date</label>
-      <input
-        id="date"
-        name="date"
-        type="date"
-        defaultValue={unlockDate}
-        required
-      />
-
-      <label htmlFor="time">Unlock time</label>
-      <input
-        id="time"
-        name="time"
-        type="time"
-        defaultValue={unlockTime}
-        required
-      />
-      <label htmlFor="note">Your note</label>
-      <textarea id="note" name="note" placeholder="Dear future me…" />
-      <div className="actions">
-        {!showSketch && (
-          <button
-            type="button"
-            className="secondary"
-            id="draw"
-            onClick={() => setShowSketch(true)}
-          >
-            ✎ Draw
-          </button>
-        )}
-        <button
-          type="button"
-          className="secondary"
-          id="addphoto"
-          onClick={() => fileInput.current.click()}
-        >
-          {photo ? "Replace image" : "▧ Add image"}
-        </button>
-      </div>
-      <input
-        ref={fileInput}
-        type="file"
-        id="file"
-        accept="image/*"
-        hidden
-        onChange={selectPhoto}
-      />
-      {photo && (
-        <img
-          className="contentimg"
-          id="preview"
-          src={photo}
-          alt="Selected photo"
-        />
-      )}
-      {(photo || loadingPhoto) && (
-        <button type="button" className="secondary" onClick={removePhoto}>
-          Remove image
-        </button>
-      )}
-      {showSketch && (
-        <SketchPad pad={pad} onMark={setMarked} onRemove={removeSketch} />
-      )}
       <fieldset className="icon-picker">
-        <legend>Garden sign icon</legend>
+        <legend>Capsule template</legend>
         <div>
-          {["Jar", "Letter", "Snapshot", ...(photo ? ["My photo"] : [])].map(
-            (label, index) => {
-              const value = index === 3 ? "photo" : index;
-              return (
-                <label key={label}>
-                  <input
-                    type="radio"
-                    name="signIcon"
-                    checked={icon === value}
-                    onChange={() => setIcon(value)}
-                  />
-                  {value === "photo" ? (
-                    <img className="photo-icon" src={photo} alt="" />
-                  ) : (
-                    <CapsuleIcon kind={value} />
-                  )}
-                  {label}
-                </label>
-              );
-            },
-          )}
+          {templates.map((template, index) => (
+            <label key={template.name}>
+              <input type="radio" name="template" checked={kind === index}
+                onChange={() => { setKind(index); setError(""); }} />
+              <CapsuleIcon kind={index} />
+              {template.name}
+            </label>
+          ))}
         </div>
       </fieldset>
-      <p id="error" role="alert">
-        {error}
-      </p>
-      <button className="primary" type="submit">
-        Bury capsule
-      </button>
+      {draft.prompt && <p className="template-prompt">{draft.prompt}</p>}
+      {kind === 2 && gallery}
+      <div className="draft-fields">
+        <div>
+          <label htmlFor="title">Capsule name</label>
+          <input id="title" name="title" required maxLength={80} value={draft.title} onChange={edit} />
+        </div>
+        <div>
+          <label htmlFor="to">For</label>
+          <input id="to" name="to" required maxLength={70} value={draft.to} onChange={edit}
+            placeholder={kind === 1 ? "Recipient’s name" : undefined} />
+        </div>
+      </div>
+      <label htmlFor="note">{kind === 2 ? "Caption" : "Your note"}</label>
+      <textarea id="note" name="note" value={draft.note} onChange={edit} />
+      {kind !== 2 && gallery}
+      {!showSketch && (
+        <button type="button" className="secondary" onClick={() => setShowSketch(true)}>✎ Draw</button>
+      )}
+      {showSketch && <SketchPad pad={pad} onMark={setMarked}
+        onRemove={() => { setMarked(false); setShowSketch(false); }} />}
+      <UnlockPicker choice={choice} custom={custom} onCustom={setCustom}
+        onSelect={(value) => setTiming((current) => ({ ...current, [kind]: value }))} />
+      <p id="error" role="alert">{error}</p>
+      <button className="primary" type="submit">Bury capsule</button>
     </form>
   );
 }

@@ -1,3 +1,4 @@
+import gardenLogo from "./images/icon.jpg";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CapsuleCollection } from "./js/capsules/collection.jsx";
@@ -112,7 +113,7 @@ function App({ initialCapsules }) {
           <div className="header">
             <img
               className="header-icon"
-              src="icon.jpg"
+              src={gardenLogo}
               alt="icon"
               style={{ width: 50, height: 50, objectFit: "cover" }}
             />

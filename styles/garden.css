@@ -64,7 +64,7 @@ h1 span { color: #829150; }
   bottom: calc(100% + 6px);
   pointer-events: none;
 }
-.unearthed-capsule canvas {
+.unearthed-capsule .capsule-icon {
   display: block;
   width: 58px;
   height: 58px;
@@ -88,7 +88,7 @@ h1 span { color: #829150; }
   align-items: center;
   gap: 5px;
 }
-.sign-heading canvas, .sign-heading .photo-icon {
+.sign-heading .capsule-icon, .sign-heading .photo-icon {
   width: 32px;
   height: 32px;
 }
