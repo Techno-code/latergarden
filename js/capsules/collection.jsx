@@ -8,22 +8,34 @@ const sorters = {
   title: (a, b) => a.title.localeCompare(b.title),
 };
 
-function CapsuleCard({ capsule, onOpen }) {
+function CapsuleCard({ capsule, onOpen, onDelete }) {
   return (
-    <button className="card" onClick={() => onOpen(capsule.id)}>
-      <CapsuleThumbnail capsule={capsule} status="Opened" />
-      <div className="cardbody">
-        <div className="meta">
-          {capsule.sample ? "SAMPLE CAPSULE" : "TO " + capsule.to.toUpperCase()}
+    <div className="card">
+      <button className="open-card" onClick={() => onOpen(capsule.id)}>
+        <CapsuleThumbnail capsule={capsule} status="Opened" />
+        <div className="cardbody">
+          <div className="meta">
+            {capsule.sample ? "SAMPLE CAPSULE" : "TO " + capsule.to.toUpperCase()}
+          </div>
+          <h3>{capsule.title}</h3>
+          <div className="cardfoot">
+            <span>◷ &nbsp;Unlocked · {formatDate(capsule.at)}</span>
+          </div>
         </div>
-        <h3>{capsule.title}</h3>
-        <div className="cardfoot">◷ &nbsp;Unlocked · {formatDate(capsule.at)}</div>
-      </div>
-    </button>
+      </button>
+      <button
+        type="button"
+        className="delete-card"
+        aria-label={"Delete " + capsule.title}
+        onClick={() => onDelete(capsule.id)}
+      >
+        Delete
+      </button>
+    </div>
   );
 }
 
-export function CapsuleCollection({ capsules, onOpen }) {
+export function CapsuleCollection({ capsules, onOpen, onDelete }) {
   const [sort, setSort] = useState("soon");
   const list = capsules
     .filter((capsule) => capsule.opened)
@@ -41,7 +53,7 @@ export function CapsuleCollection({ capsules, onOpen }) {
       </div>
       <div id="cards">
         {list.map((capsule) => (
-          <CapsuleCard key={capsule.id} capsule={capsule} onOpen={onOpen} />
+          <CapsuleCard key={capsule.id} capsule={capsule} onOpen={onOpen} onDelete={onDelete} />
         ))}
         {list.length === 0 && <p className="empty">Memories you dig up will appear here.</p>}
       </div>

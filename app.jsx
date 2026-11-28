@@ -63,6 +63,18 @@ function App({ initialCapsules }) {
     if (saved) openCapsule(id);
   }
 
+  function deleteCapsule(id) {
+    setDialog({ type: "delete", id });
+  }
+
+  function confirmDeleteCapsule(id) {
+    if (save((current) =>
+      current.filter((capsule) => capsule.id !== id),
+    )) {
+      setDialog(null);
+    }
+  }
+
   const selected = capsules.find((capsule) => capsule.id === dialog?.id);
   let dialogTitle;
   let dialogContent;
@@ -103,6 +115,29 @@ function App({ initialCapsules }) {
     case "settings":
       dialogTitle = "Settings";
       dialogContent = <Settings />;
+      break;
+    case "delete":
+      if (selected) {
+        dialogTitle = "Delete capsule?";
+        dialogContent = (
+          <>
+            <p>
+              “{selected.title}” will be permanently deleted. This cannot be undone.
+            </p>
+            <div className="actions">
+              <button className="secondary" onClick={() => setDialog(null)}>
+                Cancel
+              </button>
+              <button
+                className="danger"
+                onClick={() => confirmDeleteCapsule(selected.id)}
+              >
+                Delete capsule
+              </button>
+            </div>
+          </>
+        );
+      }
       break;
   }
 
@@ -145,7 +180,7 @@ function App({ initialCapsules }) {
           onOpen={openCapsule}
           onDig={digUpCapsule}
         />
-        <CapsuleCollection capsules={capsules} onOpen={openCapsule} />
+        <CapsuleCollection capsules={capsules} onOpen={openCapsule} onDelete={deleteCapsule} />
       </main>
       <Dialog title={dialogTitle} onClose={() => setDialog(null)}>
         {dialogContent}
