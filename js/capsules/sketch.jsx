@@ -62,8 +62,12 @@ export function SketchPad({ pad, onMark, onRemove }) {
         onLostPointerCapture={stopDrawing}
       />
       <div className="actions">
-        <button type="button" className="secondary" id="clear" onClick={clear}>Clear drawing</button>
-        <button type="button" className="secondary" onClick={onRemove}>Remove sketch</button>
+        <button type="button" className="secondary" id="clear" onClick={clear}>
+          Clear drawing
+        </button>
+        <button type="button" className="secondary" onClick={onRemove}>
+          Remove sketch
+        </button>
       </div>
     </div>
   );
