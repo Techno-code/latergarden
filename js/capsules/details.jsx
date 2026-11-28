@@ -1,6 +1,5 @@
 import { capsulePhotos } from "./photo.js";
 import { CapsuleDates } from "./dates.jsx";
-import { downloadCapsule } from "./download.js";
 import { CapsuleThumbnail } from "./thumbnail.jsx";
 
 export function CapsuleDetails({ capsule }) {
@@ -18,11 +17,6 @@ export function CapsuleDetails({ capsule }) {
       {capsulePhotos(capsule).map((src, index) => (
         <img key={index} className="contentimg" alt={"Capsule photo " + (index + 1)} src={src} />
       ))}
-      {!capsule.sample && (
-        <div className="actions">
-          <button className="secondary" onClick={() => downloadCapsule(capsule)}>Download to send</button>
-        </div>
-      )}
     </>
   );
 }
