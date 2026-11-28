@@ -6,7 +6,16 @@ dialog {
   background: #fcfbf5;
   color: inherit;
   max-height: 90dvh;
+  overflow: hidden;
 }
+
+#inside {
+  max-height: calc(90dvh - 50px);
+  overflow-y: auto;
+  padding-right: 6px;
+  box-sizing: border-box;
+}
+
 dialog::backdrop {
   background: #192b20aa;
 }
