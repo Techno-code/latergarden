@@ -22,7 +22,7 @@ function Plot({ capsule, number, status, onDig, onOpen }) {
       <span className="plot-sign">
         <span className="sign-heading">
           <CapsuleArtwork capsule={capsule} />
-          <span>#{String(number).padStart(2, "0")} · {sign.label}</span>
+          <span>{sign.label}</span>
         </span>
         {status === "Opened" && <CapsuleDates capsule={capsule} />}
       </span>
@@ -36,9 +36,13 @@ function Plot({ capsule, number, status, onDig, onOpen }) {
       ) : (
         <button
           className={"marker " + status.toLowerCase()}
-          aria-label={status === "Ready" ? "Dig up capsule " + number : undefined}
+          aria-label={
+            status === "Ready" ? "Dig up capsule " + number : undefined
+          }
           title={status === "Opened" ? "Revisit " + capsule.title : undefined}
-          onClick={() => status === "Ready" ? onDig(capsule.id) : onOpen(capsule.id)}
+          onClick={() =>
+            status === "Ready" ? onDig(capsule.id) : onOpen(capsule.id)
+          }
         >
           {marker}
         </button>
@@ -52,9 +56,13 @@ export function Garden({ capsules, now, onOpen, onDig }) {
   const track = useRef(null);
   const previousCount = useRef(capsules.length);
   const [edges, setEdges] = useState({ first: true, last: true });
-  const ordered = useMemo(() => capsules
-    .map((capsule, index) => ({ capsule, number: index + 1 }))
-    .sort((a, b) => a.capsule.at - b.capsule.at), [capsules]);
+  const ordered = useMemo(
+    () =>
+      capsules
+        .map((capsule) => ({ capsule }))
+        .sort((a, b) => a.capsule.at - b.capsule.at),
+    [capsules],
+  );
 
   useLayoutEffect(() => {
     const canvas = document.createElement("canvas");
@@ -73,7 +81,8 @@ export function Garden({ capsules, now, onOpen, onDig }) {
       });
     }
     function wheel(event) {
-      if (event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY) return;
+      if (event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY)
+        return;
       const scale = [1, 16, view.clientWidth][event.deltaMode] ?? 1;
       const before = view.scrollLeft;
       view.scrollLeft += event.deltaY * scale;
@@ -94,9 +103,14 @@ export function Garden({ capsules, now, onOpen, onDig }) {
 
   useLayoutEffect(() => {
     if (capsules.length > previousCount.current) {
-      const index = ordered.findIndex((plot) => plot.number === capsules.length);
+      const index = ordered.findIndex(
+        (plot) => plot.number === capsules.length,
+      );
       const plot = track.current.children[index];
-      viewport.current.scrollLeft = plot.offsetLeft + plot.offsetWidth / 2 - viewport.current.clientWidth / 2;
+      viewport.current.scrollLeft =
+        plot.offsetLeft +
+        plot.offsetWidth / 2 -
+        viewport.current.clientWidth / 2;
     }
     previousCount.current = capsules.length;
   }, [ordered, capsules]);
@@ -105,22 +119,49 @@ export function Garden({ capsules, now, onOpen, onDig }) {
     const view = viewport.current;
     view.scrollBy({
       left: direction * view.clientWidth * 0.8,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
     });
   }
 
   return (
     <section className="land" aria-label="Capsule garden">
-      <div className="garden-scroll" ref={viewport} tabIndex={0} aria-label="Scroll through garden plots" role="region">
+      <div
+        className="garden-scroll"
+        ref={viewport}
+        tabIndex={0}
+        aria-label="Scroll through garden plots"
+        role="region"
+      >
         <div className="garden-track" ref={track}>
           {ordered.map(({ capsule, number }) => (
-            <Plot key={capsule.id} number={number} capsule={capsule} status={capsuleState(capsule, now)} onDig={onDig} onOpen={onOpen} />
+            <Plot
+              key={capsule.id}
+              number={number}
+              capsule={capsule}
+              status={capsuleState(capsule, now)}
+              onDig={onDig}
+              onOpen={onOpen}
+            />
           ))}
         </div>
       </div>
       <div className="garden-controls">
-        <button disabled={edges.first} onClick={() => browse(-1)} aria-label="Earlier plots">← Earlier</button>
-        <button disabled={edges.last} onClick={() => browse(1)} aria-label="Later plots">Later →</button>
+        <button
+          disabled={edges.first}
+          onClick={() => browse(-1)}
+          aria-label="Earlier plots"
+        >
+          ← Earlier
+        </button>
+        <button
+          disabled={edges.last}
+          onClick={() => browse(1)}
+          aria-label="Later plots"
+        >
+          Later →
+        </button>
       </div>
     </section>
   );

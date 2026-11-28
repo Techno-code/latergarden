@@ -5,9 +5,28 @@ import { SketchPad } from "./sketch.jsx";
 import { UnlockPicker, unlockTimestamp } from "./unlock.jsx";
 
 const templates = [
-  { name: "Jar", prompt: "What would you like your future self to remember?", title: "Hello future me!", to: "Myself", note: "Dear future me," },
-  { name: "Letter", prompt: "Who would you love to surprise with a letter?", title: "A letter for you", to: "", note: "Dear friend," },
-  { name: "Snapshot", prompt: "Start with a picture of your life today. What was happening just outside the frame?", title: "Life lately", to: "Myself", note: "" },
+  {
+    name: "Jar",
+    prompt: "What would you like your future self to remember?",
+    title: "Hello future me!",
+    to: "Myself",
+    note: "Dear future me,",
+  },
+  {
+    name: "Letter",
+    prompt: "Who would you love to surprise with a letter?",
+    title: "A letter for you",
+    to: "",
+    note: "Dear friend,",
+  },
+  {
+    name: "Snapshot",
+    prompt:
+      "Start with a picture of your life today. What was happening just outside the frame?",
+    title: "Life lately",
+    to: "Myself",
+    note: "",
+  },
   { name: "Blank template", prompt: "", title: "", to: "", note: "" },
 ];
 
@@ -27,9 +46,11 @@ export function CapsuleForm({ onCreate }) {
 
   function edit(event) {
     const { name, value } = event.target;
-    setDrafts((current) => current.map((item, index) =>
-      index === kind ? { ...item, [name]: value } : item
-    ));
+    setDrafts((current) =>
+      current.map((item, index) =>
+        index === kind ? { ...item, [name]: value } : item,
+      ),
+    );
   }
 
   function submit(event) {
@@ -41,13 +62,22 @@ export function CapsuleForm({ onCreate }) {
     const note = draft.note.trim();
     if (!title || !to) return setError("Add a name and recipient.");
     if (!(at > created)) return setError("Choose a future unlock time.");
-    if (images.some((image) => image.failed)) return setError("Remove unreadable images to continue.");
-    if (images.some((image) => !image.data)) return setError("Your images are still loading.");
-    if (!note && !marked && !images.length) return setError("Add a note, drawing, or image first.");
+    if (images.some((image) => image.failed))
+      return setError("Remove unreadable images to continue.");
+    if (images.some((image) => !image.data))
+      return setError("Your images are still loading.");
+    if (!note && !marked && !images.length)
+      return setError("Add a note, drawing, or image first.");
 
     const coverIndex = images.findIndex((image) => image.id === cover);
     onCreate({
-      id: crypto.randomUUID(), kind, title, to, note, at, created,
+      id: crypto.randomUUID(),
+      kind,
+      title,
+      to,
+      note,
+      at,
+      created,
       photos: images.map((image) => image.data),
       ...(coverIndex >= 0 && { signPhotoIndex: coverIndex }),
       drawing: marked ? pad.current.toDataURL() : "",
@@ -55,7 +85,12 @@ export function CapsuleForm({ onCreate }) {
   }
 
   const gallery = (
-    <PhotoGallery images={images} setImages={setImages} cover={cover} setCover={setCover} />
+    <PhotoGallery
+      images={images}
+      setImages={setImages}
+      cover={cover}
+      setCover={setCover}
+    />
   );
 
   return (
@@ -65,8 +100,15 @@ export function CapsuleForm({ onCreate }) {
         <div>
           {templates.map((template, index) => (
             <label key={template.name}>
-              <input type="radio" name="template" checked={kind === index}
-                onChange={() => { setKind(index); setError(""); }} />
+              <input
+                type="radio"
+                name="template"
+                checked={kind === index}
+                onChange={() => {
+                  setKind(index);
+                  setError("");
+                }}
+              />
               <CapsuleIcon kind={index} />
               {template.name}
             </label>
@@ -78,26 +120,64 @@ export function CapsuleForm({ onCreate }) {
       <div className="draft-fields">
         <div>
           <label htmlFor="title">Capsule name</label>
-          <input id="title" name="title" required maxLength={80} value={draft.title} onChange={edit} />
+          <input
+            id="title"
+            name="title"
+            required
+            maxLength={80}
+            value={draft.title}
+            onChange={edit}
+          />
         </div>
         <div>
           <label htmlFor="to">For</label>
-          <input id="to" name="to" required maxLength={70} value={draft.to} onChange={edit}
-            placeholder={kind === 1 ? "Recipient’s name" : undefined} />
+          <input
+            id="to"
+            name="to"
+            required
+            maxLength={70}
+            value={draft.to}
+            onChange={edit}
+            placeholder={kind === 1 ? "Recipient’s name" : undefined}
+          />
         </div>
       </div>
       <label htmlFor="note">{kind === 2 ? "Caption" : "Your note"}</label>
       <textarea id="note" name="note" value={draft.note} onChange={edit} />
       {kind !== 2 && gallery}
       {!showSketch && (
-        <button type="button" className="secondary" onClick={() => setShowSketch(true)}>✎ Draw</button>
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => setShowSketch(true)}
+        >
+          ✎ Draw
+        </button>
       )}
-      {showSketch && <SketchPad pad={pad} onMark={setMarked}
-        onRemove={() => { setMarked(false); setShowSketch(false); }} />}
-      <UnlockPicker choice={choice} custom={custom} onCustom={setCustom}
-        onSelect={(value) => setTiming((current) => ({ ...current, [kind]: value }))} />
-      <p id="error" role="alert">{error}</p>
-      <button className="primary" type="submit">Bury capsule</button>
+      {showSketch && (
+        <SketchPad
+          pad={pad}
+          onMark={setMarked}
+          onRemove={() => {
+            setMarked(false);
+            setShowSketch(false);
+          }}
+        />
+      )}
+      <UnlockPicker
+        choice={choice}
+        custom={custom}
+        onCustom={setCustom}
+        onSelect={(value) =>
+          setTiming((current) => ({ ...current, [kind]: value }))
+        }
+      />
+      <p id="error" role="alert">
+        {error}
+      </p>
+      <button className="primary" type="submit">
+        Bury capsule
+      </button>
     </form>
   );
 }
