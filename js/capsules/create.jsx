@@ -12,7 +12,8 @@ function defaultUnlockTime() {
 }
 
 export function CapsuleForm({ onCreate }) {
-  const [unlockTime] = useState(defaultUnlockTime);
+  const [unlockDateTime] = useState(defaultUnlockTime);
+  const [unlockDate, unlockTime] = unlockDateTime.split("T");
   const [showSketch, setShowSketch] = useState(false);
   const [icon, setIcon] = useState(0);
   const [marked, setMarked] = useState(false);
@@ -63,7 +64,9 @@ export function CapsuleForm({ onCreate }) {
     const title = fields.get("title").trim();
     const to = fields.get("to").trim();
     const note = fields.get("note").trim();
-    const at = new Date(fields.get("when")).getTime();
+    const at = new Date(
+      `${fields.get("date")}T${fields.get("time")}`,
+    ).getTime();
     const message =
       !title || !to
         ? "Add a name and recipient."
@@ -97,48 +100,110 @@ export function CapsuleForm({ onCreate }) {
   return (
     <form id="form" onSubmit={submit}>
       <label htmlFor="title">Capsule name</label>
-      <input id="title" name="title" required maxLength={80} placeholder="A memory to come back to" />
+      <input
+        id="title"
+        name="title"
+        required
+        maxLength={80}
+        placeholder="A memory to come back to"
+      />
       <label htmlFor="to">For</label>
       <input id="to" name="to" defaultValue="Myself" required maxLength={70} />
-      <label htmlFor="when">Unlock date and time</label>
-      <input id="when" name="when" type="datetime-local" defaultValue={unlockTime} required />
+      <label htmlFor="date">Unlock date</label>
+      <input
+        id="date"
+        name="date"
+        type="date"
+        defaultValue={unlockDate}
+        required
+      />
+
+      <label htmlFor="time">Unlock time</label>
+      <input
+        id="time"
+        name="time"
+        type="time"
+        defaultValue={unlockTime}
+        required
+      />
       <label htmlFor="note">Your note</label>
       <textarea id="note" name="note" placeholder="Dear future me…" />
       <div className="actions">
         {!showSketch && (
-          <button type="button" className="secondary" id="draw" onClick={() => setShowSketch(true)}>
+          <button
+            type="button"
+            className="secondary"
+            id="draw"
+            onClick={() => setShowSketch(true)}
+          >
             ✎ Draw
           </button>
         )}
-        <button type="button" className="secondary" id="addphoto" onClick={() => fileInput.current.click()}>
+        <button
+          type="button"
+          className="secondary"
+          id="addphoto"
+          onClick={() => fileInput.current.click()}
+        >
           {photo ? "Replace image" : "▧ Add image"}
         </button>
       </div>
-      <input ref={fileInput} type="file" id="file" accept="image/*" hidden onChange={selectPhoto} />
-      {photo && <img className="contentimg" id="preview" src={photo} alt="Selected photo" />}
-      {(photo || loadingPhoto) && (
-        <button type="button" className="secondary" onClick={removePhoto}>Remove image</button>
+      <input
+        ref={fileInput}
+        type="file"
+        id="file"
+        accept="image/*"
+        hidden
+        onChange={selectPhoto}
+      />
+      {photo && (
+        <img
+          className="contentimg"
+          id="preview"
+          src={photo}
+          alt="Selected photo"
+        />
       )}
-      {showSketch && <SketchPad pad={pad} onMark={setMarked} onRemove={removeSketch} />}
+      {(photo || loadingPhoto) && (
+        <button type="button" className="secondary" onClick={removePhoto}>
+          Remove image
+        </button>
+      )}
+      {showSketch && (
+        <SketchPad pad={pad} onMark={setMarked} onRemove={removeSketch} />
+      )}
       <fieldset className="icon-picker">
         <legend>Garden sign icon</legend>
         <div>
-          {["Jar", "Letter", "Snapshot", ...(photo ? ["My photo"] : [])].map((label, index) => {
-            const value = index === 3 ? "photo" : index;
-            return (
-              <label key={label}>
-                <input type="radio" name="signIcon" checked={icon === value} onChange={() => setIcon(value)} />
-                {value === "photo"
-                  ? <img className="photo-icon" src={photo} alt="" />
-                  : <CapsuleIcon kind={value} />}
-                {label}
-              </label>
-            );
-          })}
+          {["Jar", "Letter", "Snapshot", ...(photo ? ["My photo"] : [])].map(
+            (label, index) => {
+              const value = index === 3 ? "photo" : index;
+              return (
+                <label key={label}>
+                  <input
+                    type="radio"
+                    name="signIcon"
+                    checked={icon === value}
+                    onChange={() => setIcon(value)}
+                  />
+                  {value === "photo" ? (
+                    <img className="photo-icon" src={photo} alt="" />
+                  ) : (
+                    <CapsuleIcon kind={value} />
+                  )}
+                  {label}
+                </label>
+              );
+            },
+          )}
         </div>
       </fieldset>
-      <p id="error" role="alert">{error}</p>
-      <button className="primary" type="submit">Bury capsule</button>
+      <p id="error" role="alert">
+        {error}
+      </p>
+      <button className="primary" type="submit">
+        Bury capsule
+      </button>
     </form>
   );
 }
