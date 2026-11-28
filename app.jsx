@@ -28,6 +28,23 @@ function App({ initialCapsules }) {
   const [dialog, setDialog] = useState(null);
   const [now, setNow] = useState(Date.now);
 
+  const audioRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  async function toggleMusic() {
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      try {
+        await audioRef.current.play();
+        setIsPlaying(true);
+      } catch (error) {
+        console.error("Audio playback failed:", error);
+      }
+    }
+  }
+
   useEffect(() => {
     const interval = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(interval);
@@ -68,9 +85,7 @@ function App({ initialCapsules }) {
   }
 
   function confirmDeleteCapsule(id) {
-    if (save((current) =>
-      current.filter((capsule) => capsule.id !== id),
-    )) {
+    if (save((current) => current.filter((capsule) => capsule.id !== id))) {
       setDialog(null);
     }
   }
@@ -114,7 +129,9 @@ function App({ initialCapsules }) {
       break;
     case "settings":
       dialogTitle = "Settings";
-      dialogContent = <Settings />;
+      dialogContent = (
+        <Settings isPlaying={isPlaying} onToggleMusic={toggleMusic} />
+      );
       break;
     case "delete":
       if (selected) {
@@ -122,7 +139,8 @@ function App({ initialCapsules }) {
         dialogContent = (
           <>
             <p>
-              “{selected.title}” will be permanently deleted. This cannot be undone.
+              “{selected.title}” will be permanently deleted. This cannot be
+              undone.
             </p>
             <div className="actions">
               <button className="secondary" onClick={() => setDialog(null)}>
@@ -155,6 +173,12 @@ function App({ initialCapsules }) {
             <h1>
               Latergarden<span>.</span>
             </h1>
+            <audio
+              ref={audioRef}
+              src="/ambient-music.mp3"
+              loop
+              preload="metadata"
+            />
           </div>
           <div className="garden-actions">
             <button
@@ -180,7 +204,11 @@ function App({ initialCapsules }) {
           onOpen={openCapsule}
           onDig={digUpCapsule}
         />
-        <CapsuleCollection capsules={capsules} onOpen={openCapsule} onDelete={deleteCapsule} />
+        <CapsuleCollection
+          capsules={capsules}
+          onOpen={openCapsule}
+          onDelete={deleteCapsule}
+        />
       </main>
       <Dialog title={dialogTitle} onClose={() => setDialog(null)}>
         {dialogContent}
