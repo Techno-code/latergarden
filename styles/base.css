@@ -48,6 +48,7 @@ p {
   border-radius: 7px;
   padding: 13px 20px;
   font-size: 15px;
+  margin-bottom: 0.2rem;
 }
 .primary:hover {
   background: #426940;
