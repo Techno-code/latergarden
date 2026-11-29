@@ -5,6 +5,8 @@ import { createRoot } from "react-dom/client";
 import { CapsuleCollection } from "./js/capsules/collection.jsx";
 import { CapsuleForm } from "./js/capsules/create.jsx";
 import { CapsuleDetails } from "./js/capsules/details.jsx";
+import { appleMusicTrack } from "./js/capsules/music.jsx";
+import { capsulePhotos } from "./js/capsules/photo.js";
 import {
   capsuleState,
   loadCapsules,
@@ -93,6 +95,7 @@ function App({ initialCapsules }) {
   const selected = capsules.find((capsule) => capsule.id === dialog?.id);
   let dialogTitle;
   let dialogContent;
+  let dialogExpanded = false;
 
   switch (dialog?.type) {
     case "create":
@@ -103,6 +106,8 @@ function App({ initialCapsules }) {
       if (selected?.opened) {
         dialogTitle = selected.title;
         dialogContent = <CapsuleDetails capsule={selected} />;
+        const items = [selected.note?.trim(), selected.drawing, appleMusicTrack(selected.musicTrack)];
+        dialogExpanded = capsulePhotos(selected).length + items.filter(Boolean).length > 2;
       }
       break;
     case "planted":
@@ -204,7 +209,12 @@ function App({ initialCapsules }) {
           onDelete={deleteCapsule}
         />
       </main>
-      <Dialog title={dialogTitle} onClose={() => setDialog(null)}>
+      <Dialog
+        title={dialogTitle}
+        onClose={() => setDialog(null)}
+        closeOnBackdropOrEscape={dialog?.type !== "create"}
+        expanded={dialogExpanded}
+      >
         {dialogContent}
       </Dialog>
     </>

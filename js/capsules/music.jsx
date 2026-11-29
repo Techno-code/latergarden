@@ -64,7 +64,7 @@ export function MusicPicker({ track, onChange }) {
               }} />
             <button type="button" className="secondary" onClick={addTrack}>Attach song</button>
           </div>
-          <p>Use the song’s share link from <a href="https://music.apple.com" target="_blank" rel="noreferrer">Apple Music</a>.</p>
+          <p>Use the song's share link from <a href="https://music.apple.com" target="_blank" rel="noreferrer">Apple Music</a>.</p>
           {error && <p role="alert">{error}</p>}
         </>
       )}
@@ -73,25 +73,19 @@ export function MusicPicker({ track, onChange }) {
 }
 
 export function CapsuleMusic({ track }) {
-  const [showPlayer, setShowPlayer] = useState(false);
   const song = appleMusicTrack(track);
   if (!song) return null;
   const player = new URL(song.pathname + song.search, "https://embed.music.apple.com");
 
   return (
-    <section className="capsule-music" aria-label="Capsule soundtrack">
-      {showPlayer ? (
-        <iframe
-          src={player.href}
-          title="Apple Music song preview"
-          allow="encrypted-media"
-          sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-storage-access-by-user-activation"
-        />
-      ) : (
-        <button type="button" className="secondary" onClick={() => setShowPlayer(true)}>
-          ♫ Load music preview
-        </button>
-      )}
+    <section className="capsule-section capsule-music" aria-labelledby="capsule-music">
+      <h3 id="capsule-music">Music</h3>
+      <iframe
+        src={player.href}
+        title="Apple Music player"
+        allow="encrypted-media"
+        sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-storage-access-by-user-activation"
+      />
       <a href={song.href} target="_blank" rel="noreferrer">Open in Apple Music</a>
     </section>
   );

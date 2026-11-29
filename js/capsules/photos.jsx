@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { readPhoto } from "./photo.js";
 
-export function PhotoGallery({ images, setImages, cover, setCover }) {
+export function PhotoGallery({ images, setImages }) {
   const input = useRef(null);
 
   async function addImages(event) {
@@ -25,7 +25,6 @@ export function PhotoGallery({ images, setImages, cover, setCover }) {
 
   function remove(id) {
     setImages((current) => current.filter((image) => image.id !== id));
-    if (cover === id) setCover(null);
   }
 
   return (
@@ -40,12 +39,6 @@ export function PhotoGallery({ images, setImages, cover, setCover }) {
                 <span role="status">{image.failed ? "Couldn’t read " + image.name : "Loading…"}</span>}
               <button type="button" className="remove-image" aria-label={"Remove " + image.name}
                 onClick={() => remove(image.id)}>×</button>
-              {image.data && (
-                <button type="button" className="cover-choice" aria-pressed={cover === image.id}
-                  onClick={() => setCover(cover === image.id ? null : image.id)}>
-                  {cover === image.id ? "✓ On garden sign" : "Use on garden sign"}
-                </button>
-              )}
             </div>
           ))}
         </div>

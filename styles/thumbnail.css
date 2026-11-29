@@ -26,27 +26,8 @@
   color: #67715e;
   letter-spacing: 0.5px;
 }
-.thumb.hero {
-  height: 110px;
-  border-radius: 7px;
-  margin: 18px 0;
-}
-.thumb.hero .capsule-icon {
-  width: 100px;
-  height: 100px;
-}
-
 @media (max-width: 700px) {
   .thumb {
     height: 104px;
   }
-}
-.photo-icon {
-  object-fit: cover;
-  border-radius: 4px;
-  image-rendering: auto;
-}
-.thumb .photo-icon {
-  width: 86px;
-  height: 86px;
 }
