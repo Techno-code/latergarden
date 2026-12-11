@@ -214,11 +214,7 @@ function App({ initialCapsules }) {
         <div id="planted-by">
           <h2>Planted By:</h2>
           <div id="author-names">
-            <a
-              href="https://github.com/jasontang0706"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://songyangdev.com" target="_blank" rel="noreferrer">
               <p>Songyang Tang 🌱</p>
             </a>
             <a
