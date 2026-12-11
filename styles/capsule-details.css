@@ -8,3 +8,16 @@
   font-size: 13px;
   font-weight: normal;
 }
+.capsule-music {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-block: 12px;
+}
+.capsule-music iframe {
+  display: block;
+  width: 100%;
+  height: 175px;
+  border: 0;
+  border-radius: 8px;
+}

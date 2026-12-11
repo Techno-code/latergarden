@@ -1,3 +1,4 @@
+import ambientMusic from "./ambient-music.mp3";
 import gardenLogo from "./images/icon.jpg";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -166,12 +167,7 @@ function App({ initialCapsules }) {
             <h1>
               Latergarden<span>.</span>
             </h1>
-            <audio
-              ref={audioRef}
-              src="/ambient-music.mp3"
-              loop
-              preload="metadata"
-            />
+            <audio ref={audioRef} src={ambientMusic} loop preload="metadata" />
           </div>
           <div className="garden-actions">
             <button
@@ -203,6 +199,7 @@ function App({ initialCapsules }) {
           onDelete={deleteCapsule}
         />
       </main>
+
       <Dialog title={dialogTitle} onClose={() => setDialog(null)}>
         {dialogContent}
       </Dialog>

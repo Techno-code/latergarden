@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { CapsuleIcon } from "../shared/icons.jsx";
+import { appleMusicTrack, MusicPicker } from "./music.jsx";
 import { PhotoGallery } from "./photos.jsx";
 import { SketchPad } from "./sketch.jsx";
 import { UnlockPicker, unlockTimestamp } from "./unlock.jsx";
@@ -36,6 +37,7 @@ export function CapsuleForm({ onCreate }) {
   const [timing, setTiming] = useState({});
   const [custom, setCustom] = useState({ date: "", time: "" });
   const [images, setImages] = useState([]);
+  const [track, setTrack] = useState("");
   const [cover, setCover] = useState(null);
   const [showSketch, setShowSketch] = useState(false);
   const [marked, setMarked] = useState(false);
@@ -66,8 +68,11 @@ export function CapsuleForm({ onCreate }) {
       return setError("Remove unreadable images to continue.");
     if (images.some((image) => !image.data))
       return setError("Your images are still loading.");
-    if (!note && !marked && !images.length)
-      return setError("Add a note, drawing, or image first.");
+    const pendingTrack = new FormData(event.currentTarget).get("musicLink")?.trim();
+    const song = track || (pendingTrack && appleMusicTrack(pendingTrack)?.href);
+    if (pendingTrack && !song) return setError("Check the Apple Music song link.");
+    if (!note && !marked && !images.length && !song)
+      return setError("Add a note, drawing, image, or song first.");
 
     const coverIndex = images.findIndex((image) => image.id === cover);
     onCreate({
@@ -78,6 +83,7 @@ export function CapsuleForm({ onCreate }) {
       note,
       at,
       created,
+      ...(song && { musicTrack: song }),
       photos: images.map((image) => image.data),
       ...(coverIndex >= 0 && { signPhotoIndex: coverIndex }),
       drawing: marked ? pad.current.toDataURL() : "",
@@ -164,6 +170,7 @@ export function CapsuleForm({ onCreate }) {
           }}
         />
       )}
+      <MusicPicker track={track} onChange={setTrack} />
       <UnlockPicker
         choice={choice}
         custom={custom}
