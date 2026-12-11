@@ -1,5 +1,5 @@
 import { CapsuleDates } from "../capsules/dates.jsx";
-import { CapsuleArtwork } from "../shared/icons.jsx";
+import { CapsuleIcon } from "../shared/icons.jsx";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { capsuleState } from "../capsules/storage.js";
 import { drawGarden } from "./scene.js";
@@ -20,12 +20,12 @@ function Plot({ capsule, number, status, onDig, onOpen }) {
       <img alt="" src={sign.image} draggable="false" />
       {status === "Opened" && (
         <span className="unearthed-capsule">
-          <CapsuleArtwork capsule={capsule} />
+          <CapsuleIcon kind={capsule.kind} />
         </span>
       )}
       <span className="plot-sign">
         <span className="sign-heading">
-          <CapsuleArtwork capsule={capsule} />
+          <CapsuleIcon kind={capsule.kind} />
           <span>{sign.label}</span>
         </span>
         {status === "Opened" && <CapsuleDates capsule={capsule} />}

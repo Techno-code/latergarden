@@ -93,7 +93,7 @@ h1 span { color: #829150; }
   align-items: center;
   gap: 5px;
 }
-.sign-heading .capsule-icon, .sign-heading .photo-icon {
+.sign-heading .capsule-icon {
   width: 32px;
   height: 32px;
 }
@@ -124,7 +124,6 @@ button.marker:hover > img, button.marker:focus-visible > img { transform: transl
   .intro h1 { padding-right: 48px; }
   .intro .avatar { position: absolute; right: 5%; top: 24px; }
 }
-.unearthed-capsule .photo-icon { display: block; width: 58px; height: 58px; }
 .garden-unlock {
   position: absolute;
   top: 58px;

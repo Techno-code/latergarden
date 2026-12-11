@@ -38,7 +38,6 @@ export function CapsuleForm({ onCreate }) {
   const [custom, setCustom] = useState({ date: "", time: "" });
   const [images, setImages] = useState([]);
   const [track, setTrack] = useState("");
-  const [cover, setCover] = useState(null);
   const [showSketch, setShowSketch] = useState(false);
   const [marked, setMarked] = useState(false);
   const [error, setError] = useState("");
@@ -74,7 +73,6 @@ export function CapsuleForm({ onCreate }) {
     if (!note && !marked && !images.length && !song)
       return setError("Add a note, drawing, image, or song first.");
 
-    const coverIndex = images.findIndex((image) => image.id === cover);
     onCreate({
       id: crypto.randomUUID(),
       kind,
@@ -85,22 +83,14 @@ export function CapsuleForm({ onCreate }) {
       created,
       ...(song && { musicTrack: song }),
       photos: images.map((image) => image.data),
-      ...(coverIndex >= 0 && { signPhotoIndex: coverIndex }),
       drawing: marked ? pad.current.toDataURL() : "",
     });
   }
 
-  const gallery = (
-    <PhotoGallery
-      images={images}
-      setImages={setImages}
-      cover={cover}
-      setCover={setCover}
-    />
-  );
+  const gallery = <PhotoGallery images={images} setImages={setImages} />;
 
   return (
-    <form id="form" onSubmit={submit}>
+    <form id="form" className={kind === 2 ? "snapshot-form" : undefined} onSubmit={submit}>
       <fieldset className="icon-picker">
         <legend>Capsule template</legend>
         <div>
