@@ -212,9 +212,23 @@ function App({ initialCapsules }) {
 
       <footer>
         <div id="planted-by">
-          <h1>Planted By:</h1>
-          <p>Songyang Tang</p>
-          <p>Sean Yang</p>
+          <h2>Planted By:</h2>
+          <div id="author-names">
+            <a
+              href="https://github.com/jasontang0706"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <p>Songyang Tang 🌱</p>
+            </a>
+            <a
+              href="https://github.com/Techno-code"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <p>Sean Yang 🪴</p>
+            </a>
+          </div>
         </div>
       </footer>
 

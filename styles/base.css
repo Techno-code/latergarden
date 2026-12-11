@@ -71,3 +71,17 @@ h2 {
   align-items: center;
   min-width: 100%;
 }
+
+#planted-by a {
+  text-decoration: none;
+}
+
+#planted-by a:hover {
+  text-decoration: underline;
+}
+
+#author-names {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
