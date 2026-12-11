@@ -209,6 +209,15 @@ function App({ initialCapsules }) {
           onDelete={deleteCapsule}
         />
       </main>
+
+      <footer>
+        <div id="planted-by">
+          <h1>Planted By:</h1>
+          <p>Songyang Tang</p>
+          <p>Sean Yang</p>
+        </div>
+      </footer>
+
       <Dialog
         title={dialogTitle}
         onClose={() => setDialog(null)}
